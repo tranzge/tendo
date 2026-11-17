@@ -4,38 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TENDO — Panel de Control Financiero (Admin)</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
     <style>
         :root {
-            --bg: #f4f6f5;
-            --surface: #ffffff;
-            --surface-2: #eef2f0;
-            --ink: #0b1114;
-            --text: #273238;
-            --muted: #69757a;
-            --border: #d8dfdc;
-            --soft-border: #e7ecea;
-            --tendo: #00a98f;
-            --tendo-dark: #087765;
-            --tendo-soft: rgba(0,169,143,.09);
-            --danger: #c74646;
-            --warning: #b37a18;
-            --shadow: 0 10px 28px rgba(11,17,20,.055);
+            --bg-page: #f4f6f5;
+            --surface-card: #ffffff;
+            --surface-subtle: #eef2f0;
+            --surface-input: #f8faf9;
+            --surface-tabs: #e7ecea;
+            --border-color: #d8dfdc;
+            --border-strong: #b8c4bf;
+            --tendo-green: #00a98f;
+            --tendo-accent-text: #065f46;
+            --tab-active-bg: #087765;
+            --tab-active-text: #ffffff;
+            --text-primary: #0b1114;
+            --text-secondary: #273238;
+            --text-muted: #4b585e;
+            --positive-text: #047857;
+            --danger-text: #b91c1c;
+            --warning-text: #92400e;
+            --info-text: #0369a1;
+            --info-bg: rgba(3, 105, 161, 0.08);
+            --info-border: rgba(3, 105, 161, 0.3);
+            --badge-priv-bg: rgba(185, 28, 28, 0.1);
+            --badge-priv-border: rgba(185, 28, 28, 0.3);
+            --badge-margin-bg: rgba(4, 120, 87, 0.12);
+            --badge-warn-bg: rgba(146, 64, 14, 0.12);
+            --badge-danger-bg: rgba(185, 28, 28, 0.12);
+            --banner-bg: linear-gradient(135deg, #ecfdf5, #ffffff);
+            --banner-border: #6ee7b7;
+            --banner-warn-bg: linear-gradient(135deg, #fffbeb, #ffffff);
+            --banner-warn-border: #fcd34d;
+            --banner-danger-bg: linear-gradient(135deg, #fef2f2, #ffffff);
+            --banner-danger-border: #fca5a5;
+            --row-divider: rgba(11, 17, 20, 0.08);
+            --switch-off: #cbd5e1;
+            --card-shadow: 0 4px 16px rgba(11, 17, 20, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0b111e;
+            --surface-card: #131b2e;
+            --surface-subtle: #0f172a;
+            --surface-input: #0b111e;
+            --surface-tabs: #111827;
+            --border-color: #1e2c47;
+            --border-strong: #334155;
+            --tendo-green: #00a676;
+            --tendo-accent-text: #34d399;
+            --tab-active-bg: #00a676;
+            --tab-active-text: #052e22;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --positive-text: #34d399;
+            --danger-text: #f87171;
+            --warning-text: #fbbf24;
+            --info-text: #7dd3fc;
+            --info-bg: rgba(56, 189, 248, 0.1);
+            --info-border: rgba(56, 189, 248, 0.35);
+            --badge-priv-bg: rgba(239, 68, 68, 0.15);
+            --badge-priv-border: rgba(239, 68, 68, 0.35);
+            --badge-margin-bg: rgba(0, 166, 118, 0.18);
+            --badge-warn-bg: rgba(245, 158, 11, 0.2);
+            --badge-danger-bg: rgba(239, 68, 68, 0.2);
+            --banner-bg: linear-gradient(135deg, rgba(0, 166, 118, 0.15), rgba(15, 23, 42, 0.85));
+            --banner-border: rgba(0, 166, 118, 0.45);
+            --banner-warn-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.9));
+            --banner-warn-border: rgba(245, 158, 11, 0.6);
+            --banner-danger-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(15, 23, 42, 0.92));
+            --banner-danger-border: rgba(239, 68, 68, 0.65);
+            --row-divider: rgba(255, 255, 255, 0.06);
+            --switch-off: #334155;
+            --card-shadow: none;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
-            background:
-                radial-gradient(circle at 50% -10%, rgba(0,169,143,.07), transparent 34%),
-                var(--bg);
-            color: var(--text);
-            padding: 18px 14px 60px;
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            padding: 24px 16px 80px;
+            font-size: 14px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        .switch input:focus-visible + .slider {
+            outline: 2px solid var(--info-text);
+            outline-offset: 2px;
+        }
+
+        .num-tabular {
+            font-variant-numeric: tabular-nums;
         }
 
         .admin-container {
@@ -48,573 +118,530 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            padding: 15px 18px;
-            margin-bottom: 12px;
-            box-shadow: 0 3px 14px rgba(11,17,20,.035);
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 18px;
+            margin-bottom: 24px;
         }
 
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 11px;
-            min-width: 0;
+            gap: 12px;
         }
 
         .brand-badge {
-            width: 40px;
-            height: 40px;
-            flex: 0 0 40px;
-            background: var(--ink);
+            width: auto;
+            height: auto;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
             border-radius: 10px;
+            padding: 4px 10px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .brand-title {
-            font-size: 1.08rem;
+            font-size: 1.35rem;
             font-weight: 900;
-            color: var(--ink);
+            color: var(--text-primary);
             line-height: 1.1;
-            letter-spacing: .075em;
-            text-transform: uppercase;
-        }
-
-        .brand-title span {
-            color: var(--tendo);
         }
 
         .brand-sub {
-            font-size: .60rem;
-            color: var(--tendo-dark);
-            font-weight: 850;
-            letter-spacing: .13em;
+            font-size: 0.78rem;
+            color: var(--tendo-accent-text);
+            font-weight: 800;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-top: 4px;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .save-pill {
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+            color: var(--info-text);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .btn-outline-muted {
+            background: var(--surface-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-strong);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+        }
+
+        .btn-outline-muted:hover {
+            border-color: var(--tendo-green);
+            color: var(--text-primary);
         }
 
         .badge-private {
-            background: var(--tendo-soft);
-            border: 1px solid rgba(0,169,143,.25);
-            color: var(--tendo-dark);
-            font-size: .64rem;
-            font-weight: 850;
-            padding: 6px 10px;
-            border-radius: 999px;
+            background: var(--badge-priv-bg);
+            border: 1px solid var(--badge-priv-border);
+            color: var(--danger-text);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
             text-transform: uppercase;
-            letter-spacing: .045em;
-            white-space: nowrap;
+            letter-spacing: 0.05em;
         }
 
-        /* NAV */
+        /* MODE TABS */
         .mode-tabs {
             display: flex;
-            gap: 4px;
-            margin-bottom: 13px;
-            background: var(--surface-2);
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            gap: 10px;
+            margin-bottom: 24px;
+            background: var(--surface-tabs);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
         }
 
         .tab-btn {
             flex: 1;
-            padding: 9px 8px;
+            padding: 12px;
             background: transparent;
             border: none;
-            border-radius: 8px;
-            font-size: .73rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
             font-weight: 800;
-            color: var(--muted);
+            color: var(--text-muted);
             cursor: pointer;
-            transition: .18s ease;
+            transition: background-color 0.2s, color 0.2s;
+            text-align: center;
         }
 
         .tab-btn:hover {
-            color: var(--ink);
+            color: var(--text-primary);
         }
 
         .tab-btn.active {
-            background: var(--ink);
-            color: #fff;
-            box-shadow: 0 3px 9px rgba(11,17,20,.13);
+            background: var(--tab-active-bg);
+            color: var(--tab-active-text);
         }
 
-        /* LAYOUT */
+        /* LAYOUT GRID */
         .grid-2col {
             display: grid;
-            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
             align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+            }
+            .grid-2col > div:last-child {
+                order: -1;
+            }
+            .mode-tabs {
+                flex-direction: column;
+            }
         }
 
         /* CARDS */
         .admin-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 15px;
-            margin-bottom: 12px;
-            box-shadow: 0 3px 12px rgba(11,17,20,.028);
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
         }
 
         .card-header-title {
-            font-size: .72rem;
-            font-weight: 900;
-            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--tendo-accent-text);
             text-transform: uppercase;
-            letter-spacing: .085em;
-            margin-bottom: 12px;
-            padding-bottom: 9px;
-            border-bottom: 1px solid var(--soft-border);
+            letter-spacing: 0.06em;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .card-header-title span:first-child::before {
-            content: "";
-            display: inline-block;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--tendo);
-            margin: 0 7px 2px 0;
-        }
-
-        /* FORM */
+        /* INPUT ROW */
         .input-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 8px 9px;
-            margin-bottom: 5px;
-            background: var(--surface-2);
-            border: 1px solid var(--soft-border);
-            border-radius: 9px;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--row-divider);
         }
 
         .input-row:last-child {
-            margin-bottom: 0;
+            border-bottom: none;
         }
 
         .input-label {
-            font-size: .76rem;
-            font-weight: 650;
-            color: #404b50;
-            line-height: 1.25;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
         }
 
         .input-control-box {
             display: flex;
             align-items: center;
-            gap: 5px;
-            flex: 0 0 auto;
+            gap: 6px;
         }
 
         .input-control-box span {
-            color: var(--muted);
-            font-size: .76rem;
-            font-weight: 800;
+            color: var(--text-muted);
+            font-weight: bold;
+            font-size: 0.85rem;
         }
 
         .cost-input {
-            width: 94px;
-            padding: 7px 8px;
-            background: #fff;
-            border: 1px solid #cbd4d0;
-            border-radius: 7px;
-            color: var(--ink);
-            font-size: .86rem;
+            width: 105px;
+            padding: 8px 10px;
+            background: var(--surface-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
             font-weight: 800;
             text-align: right;
-        }
-
-        .cost-input:focus {
-            outline: none;
-            border-color: var(--tendo);
-            box-shadow: 0 0 0 3px rgba(0,169,143,.10);
-        }
-
-        /* KPI */
-        .stat-banner {
-            background: var(--ink);
-            border: 1px solid var(--ink);
-            border-radius: 15px;
-            padding: 18px 16px;
-            margin-bottom: 12px;
-            box-shadow: 0 12px 25px rgba(11,17,20,.12);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-banner::after {
-            content: "";
-            position: absolute;
-            width: 140px;
-            height: 140px;
-            right: -70px;
-            top: -70px;
-            border-radius: 50%;
-            background: rgba(0,169,143,.13);
-            pointer-events: none;
-        }
-
-        .stat-label {
-            position: relative;
-            z-index: 1;
-            font-size: .61rem;
-            color: #aeb8bc;
-            text-transform: uppercase;
-            font-weight: 850;
-            letter-spacing: .12em;
-        }
-
-        .stat-value-huge {
-            position: relative;
-            z-index: 1;
-            font-size: 2.75rem;
-            font-weight: 950;
-            color: var(--tendo);
-            letter-spacing: -1.7px;
-            line-height: 1.05;
-            margin: 5px 0;
             font-variant-numeric: tabular-nums;
         }
 
+        .cost-input:focus {
+            border-color: var(--tendo-green);
+        }
+
+        /* HERO STAT BOXES */
+        .stat-banner {
+            background: var(--banner-bg);
+            border: 1.5px solid var(--banner-border);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .stat-banner.state-warning {
+            background: var(--banner-warn-bg);
+            border-color: var(--banner-warn-border);
+        }
+
+        .stat-banner.state-danger {
+            background: var(--banner-danger-bg);
+            border-color: var(--banner-danger-border);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--tendo-accent-text);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .stat-value-huge {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--positive-text);
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin: 6px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-banner.state-warning .stat-value-huge {
+            color: var(--warning-text);
+        }
+
+        .stat-banner.state-danger .stat-value-huge {
+            color: var(--danger-text);
+        }
+
         .stat-sub {
-            position: relative;
-            z-index: 1;
-            font-size: .70rem;
-            color: #cdd4d7;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
         }
 
-        .badge-margin {
-            display: inline-block;
-            background: rgba(0,169,143,.12);
-            color: #4ee1c8;
-            border: 1px solid rgba(0,169,143,.30);
-            font-weight: 850;
-            font-size: .64rem;
-            padding: 3px 7px;
-            border-radius: 6px;
-        }
-
-        /* RESULT */
+        /* RESULT LINE */
         .result-line {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 8px 0;
-            font-size: .77rem;
-            border-bottom: 1px solid var(--soft-border);
-        }
-
-        .result-line > strong,
-        .result-line > span:last-child {
+            gap: 10px;
+            padding: 9px 0;
+            font-size: 0.88rem;
+            border-bottom: 1px solid var(--row-divider);
             font-variant-numeric: tabular-nums;
-            white-space: nowrap;
         }
 
         .result-line.total-highlight {
-            border-top: 1px solid var(--border);
-            border-bottom: 0;
-            padding-top: 12px;
-            margin-top: 6px;
-            font-size: .93rem;
+            border-top: 2px solid var(--border-strong);
+            border-bottom: none;
+            padding-top: 14px;
+            margin-top: 8px;
+            font-size: 1.05rem;
             font-weight: 900;
         }
 
-        /* SWITCH */
+        /* TOGGLE COMMISSION */
         .toggle-card {
-            background: var(--surface-2) !important;
-            border: 1px solid var(--soft-border) !important;
-            border-radius: 10px;
-            padding: 10px 11px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 6px;
+            margin-bottom: 10px;
         }
 
         .toggle-info h5 {
-            font-size: .75rem;
-            font-weight: 750;
-            color: var(--text) !important;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
         .toggle-info p {
-            font-size: .64rem;
-            color: var(--muted) !important;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
+        /* SWITCH */
         .switch {
             position: relative;
             display: inline-block;
-            width: 41px;
-            height: 22px;
-            flex: 0 0 41px;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
         }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
+        .switch input { opacity: 0; width: 0; height: 0; }
         .slider {
-            position: absolute;
-            inset: 0;
-            cursor: pointer;
-            background: #cbd3d0;
-            transition: .2s;
-            border-radius: 999px;
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--switch-off); transition: .2s; border-radius: 34px;
         }
-
         .slider:before {
-            position: absolute;
-            content: "";
-            width: 16px;
-            height: 16px;
-            left: 3px;
-            bottom: 3px;
-            background: white;
-            transition: .2s;
-            border-radius: 50%;
-            box-shadow: 0 1px 3px rgba(0,0,0,.18);
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+            background-color: white; transition: .2s; border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+        input:checked + .slider { background-color: var(--tendo-green); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* RADIO CARDS */
+        .radio-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: var(--surface-subtle);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .radio-card:has(input:checked) {
+            border-color: var(--tendo-green);
+            background: var(--badge-margin-bg);
         }
 
-        input:checked + .slider {
-            background: var(--tendo);
+        /* TABLA DE PIEZAS SUELTAS */
+        .sueltos-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            font-variant-numeric: tabular-nums;
         }
 
-        input:checked + .slider:before {
-            transform: translateX(19px);
+        .sueltos-table th {
+            text-align: left;
+            padding: 10px 8px;
+            background: var(--surface-subtle);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-strong);
         }
 
-        /* ITEM PICKER */
+        .sueltos-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid var(--row-divider);
+            color: var(--text-primary);
+        }
+
+        .sueltos-table tr:hover {
+            background: var(--surface-subtle);
+        }
+
+        .badge-margin {
+            background: var(--badge-margin-bg);
+            color: var(--positive-text);
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .badge-margin.warning {
+            background: var(--badge-warn-bg);
+            color: var(--warning-text);
+        }
+        .badge-margin.danger {
+            background: var(--badge-danger-bg);
+            color: var(--danger-text);
+        }
+
+        /* SIMULADOR MULTI-ITEM SUELTO */
+        .category-header {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--info-text);
+            margin: 16px 0 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .category-header:first-child {
+            margin-top: 0;
+        }
+
         .item-picker-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 9px 10px;
-            background: var(--surface-2) !important;
-            border: 1px solid var(--soft-border) !important;
-            border-radius: 9px;
-            margin-bottom: 5px;
+            padding: 12px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 8px;
         }
 
         .picker-title {
-            font-size: .76rem;
-            font-weight: 750;
-            color: var(--text) !important;
-            line-height: 1.25;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
         .picker-pricing {
-            font-size: .64rem;
-            color: var(--muted);
+            font-size: 0.78rem;
+            color: var(--text-muted);
         }
 
         .stepper-mini {
             display: flex;
             align-items: center;
-            background: var(--ink) !important;
-            border-radius: 7px;
-            border: 1px solid var(--ink) !important;
+            background: var(--surface-card);
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
             overflow: hidden;
-            flex: 0 0 auto;
+            flex-shrink: 0;
         }
 
         .btn-mini-step {
             background: transparent;
             border: none;
-            color: #fff;
-            width: 27px;
-            height: 27px;
-            font-size: 1rem;
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
             font-weight: 900;
             cursor: pointer;
         }
 
-        .btn-mini-step:hover,
         .btn-mini-step:active {
-            background: var(--tendo);
+            background: var(--tendo-green);
+            color: var(--text-primary);
         }
 
         .mini-val {
-            width: 24px;
+            width: 28px;
             text-align: center;
-            font-size: .74rem;
-            font-weight: 850;
-            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
         }
 
-        /* TABLE */
-        .sueltos-table {
+        .mini-input-box {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 3px 7px;
+            transition: border-color 0.15s;
+        }
+        .mini-input-box:focus-within {
+            border-color: var(--tendo-green);
+        }
+        .mini-input-field {
+            width: 64px;
+            background: transparent;
+            border: none;
+            font-weight: 800;
+            font-size: 0.82rem;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+            -moz-appearance: textfield;
+        }
+        .mini-input-field::-webkit-outer-spin-button,
+        .mini-input-field::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .btn-copy-summary {
             width: 100%;
-            border-collapse: collapse;
-            font-size: .74rem;
+            margin-top: 14px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--info-border);
+            background: var(--info-bg);
+            color: var(--info-text);
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: filter 0.15s;
+        }
+        .btn-copy-summary:hover {
+            filter: brightness(0.95);
         }
 
-        .sueltos-table th {
-            text-align: left;
-            padding: 9px 8px;
-            background: var(--ink) !important;
-            color: #aeb8bc !important;
-            font-size: .60rem;
-            text-transform: uppercase;
-            letter-spacing: .07em;
-            border-bottom: 1px solid var(--ink);
-            white-space: nowrap;
-        }
-
-        .sueltos-table td {
-            padding: 9px 8px;
-            border-bottom: 1px solid var(--soft-border);
-            color: var(--text) !important;
-            white-space: nowrap;
-        }
-
-        .sueltos-table tr:hover td {
-            background: var(--tendo-soft);
-        }
-
-        /* Harmonize inline legacy colors without touching the calculation JS. */
-        .admin-card[style*="#0f172a"] {
-            background: var(--ink) !important;
-            border-color: #1d2a2c !important;
-            color: #fff;
-        }
-
-        .admin-card[style*="#0f172a"] .card-header-title {
-            color: #fff;
-            border-color: rgba(255,255,255,.10);
-        }
-
-        /* MOBILE */
-        @media (max-width: 820px) {
-            body {
-                padding: 9px 9px 40px;
-            }
-
-            .admin-header {
-                padding: 12px 13px;
-                border-radius: 13px;
-            }
-
-            .brand-badge {
-                width: 35px;
-                height: 35px;
-                flex-basis: 35px;
-            }
-
-            .brand-title {
-                font-size: .82rem;
-            }
-
-            .brand-sub {
-                font-size: .49rem;
-            }
-
-            .badge-private {
-                font-size: .54rem;
-                padding: 5px 7px;
-            }
-
-            .mode-tabs {
-                overflow-x: auto;
-                scrollbar-width: none;
-            }
-
-            .mode-tabs::-webkit-scrollbar {
-                display: none;
-            }
-
-            .tab-btn {
-                min-width: 145px;
-                font-size: .66rem;
-                padding: 8px 6px;
-            }
-
-            .grid-2col {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
-            .grid-2col > div:last-child {
-                order: -1;
-            }
-
-            .admin-card {
-                padding: 12px;
-                border-radius: 12px;
-                margin-bottom: 9px;
-            }
-
-            .stat-banner {
-                padding: 16px 13px;
-                border-radius: 13px;
-            }
-
-            .stat-value-huge {
-                font-size: 2.25rem !important;
-            }
-
-            .result-line {
-                font-size: .72rem;
-            }
-
-            .input-label {
-                font-size: .72rem;
-            }
-
-            .cost-input {
-                width: 80px;
-            }
-
-            .sueltos-table {
-                min-width: 720px;
-            }
-        }
-
-        @media (max-width: 430px) {
-            .badge-private {
-                display: none;
-            }
-
-            .brand-title {
-                font-size: .78rem;
-            }
-
-            .brand-sub {
-                font-size: .46rem;
-            }
-
-            .tab-btn {
-                min-width: 132px;
-            }
-
-            .card-header-title {
-                font-size: .68rem;
-            }
-
-            .input-label {
-                max-width: calc(100% - 90px);
-            }
-
-            .result-line.total-highlight {
-                font-size: .84rem;
-            }
+        .btn-apply-mini {
+            background: var(--info-bg);
+            color: var(--info-text);
+            border: 1px solid var(--info-border);
+            border-radius: 6px;
+            padding: 3px 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -625,30 +652,31 @@
         <!-- HEADER -->
         <header class="admin-header">
             <div class="brand-box">
-                <div class="brand-badge">
-                    <svg viewBox="0 0 100 100" width="30" height="30">
-                        <circle cx="50" cy="50" r="46" fill="#0f172a" />
-                        <circle cx="50" cy="50" r="30" fill="#ffffff" />
-                        <circle cx="50" cy="50" r="18" fill="#00a676" />
-                    </svg>
+                <div class="brand-badge" style="width: auto; height: auto; padding: 4px 10px;">
+                    <img src="logo-cropped.png" alt="TENDO" style="height: 28px; width: auto; display: block;" onerror="this.style.display='none'">
                 </div>
                 <div>
-                    <div class="brand-title">TEND<span>O</span> · Panel Financiero</div>
+                    <div class="brand-title">Panel Financiero</div>
                     <div class="brand-sub">CONTROL MAESTRO DE COSTOS Y UTILIDAD NETA</div>
                 </div>
             </div>
-            <div class="badge-private">🔒 Uso Exclusivo Propietario</div>
+            <div class="header-actions">
+                <button type="button" class="btn-outline-muted" id="btn_theme_toggle" onclick="toggleTheme()">🌙 Modo Noche</button>
+                <span class="save-pill" id="save_status_pill">✓ Guardado automático</span>
+                <button type="button" class="btn-outline-muted" onclick="restaurarValoresBase()">↺ Restaurar base</button>
+                <div class="badge-private">🔒 Uso Propietario</div>
+            </div>
         </header>
 
         <!-- TABS DE NAVEGACIÓN -->
         <div class="mode-tabs">
-            <button class="tab-btn active" id="tab-btn-kit" onclick="switchAdminTab('kit')">
+            <button type="button" class="tab-btn active" id="tab-btn-kit" onclick="switchAdminTab('kit')">
                 📦 Analizador de Kits (Mono / Multi)
             </button>
-            <button class="tab-btn" id="tab-btn-sueltos" onclick="switchAdminTab('sueltos')">
+            <button type="button" class="tab-btn" id="tab-btn-sueltos" onclick="switchAdminTab('sueltos')">
                 🔩 Simulador de Artículos Sueltos
             </button>
-            <button class="tab-btn" id="tab-btn-tabla" onclick="switchAdminTab('tabla')">
+            <button type="button" class="tab-btn" id="tab-btn-tabla" onclick="switchAdminTab('tabla')">
                 📊 Matriz de Costos y Márgenes
             </button>
         </div>
@@ -663,96 +691,145 @@
                 <div>
                     <div class="admin-card">
                         <div class="card-header-title">
-                            <span>1. Modelo de Kit y Precio de Venta</span>
+                            <span>1. Modelo de Kit, Nivel de PC y Precio</span>
                         </div>
-                        <div style="display: grid; grid-template-columns: 1fr 140px; gap: 12px; margin-bottom: 12px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                             <div>
-                                <label style="font-size: 0.74rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 4px;">PAQUETE BASE:</label>
-                                <select id="kitTipoSelect" class="cost-input" style="width: 100%; text-align: left; padding: 10px; font-size: 0.88rem;" onchange="cambiarTipoKit()">
+                                <label for="kitTipoSelect" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">PAQUETE BASE:</label>
+                                <select id="kitTipoSelect" class="cost-input" style="width: 100%; text-align: left; padding: 10px; font-size: 0.86rem;" onchange="cambiarTipoKit()">
                                     <option value="mono">📦 Kit TENDO MonoCaja</option>
-                                    <option value="multi">📦 Kit TENDO MultiCaja</option>
+                                    <option value="multi">📦 Kit TENDO MultiCaja (+$200)</option>
                                     <option value="custom">⚙️ Kit Precio Personalizado</option>
                                 </select>
                             </div>
                             <div>
-                                <label style="font-size: 0.74rem; color: #34d399; font-weight: 700; display: block; margin-bottom: 4px;">PRECIO AL CLIENTE:</label>
-                                <div class="input-control-box" style="width: 100%;">
-                                    <span>$</span>
-                                    <input type="number" id="precio_venta_kit" class="cost-input" style="width: 100%; font-size: 1.1rem; color: #34d399; border-color: #00a676; font-weight: 900;" value="7150" oninput="onInputPrecioVenta()">
-                                </div>
+                                <label for="kitPcNivelSelect" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">NIVEL DE PC (SPECS):</label>
+                                <select id="kitPcNivelSelect" class="cost-input" style="width: 100%; text-align: left; padding: 10px; font-size: 0.86rem;" onchange="cambiarNivelPcKit()">
+                                    <option value="basica">🟢 Básica (HP 6305 · 4GB · SSD128)</option>
+                                    <option value="estandar" selected>🔵 Estándar (i5 4ª · 8GB · SSD240)</option>
+                                    <option value="plus">🟣 Plus (i5 6ª+ · 8GB · SSD256)</option>
+                                    <option value="custom">⚙️ Costo Manual</option>
+                                </select>
                             </div>
                         </div>
-                        <p style="font-size: 0.74rem; color: #94a3b8; line-height: 1.35;">
-                            * El <strong>Precio al Cliente</strong> es editable para simular descuentos o precios especiales. La licencia Eleventa ($1,050 aprox) la paga el cliente directo a Eleventa ($0 costo para ti).
+
+                        <div style="display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin-bottom: 10px;">
+                            <div>
+                                <label for="precio_venta_kit" style="font-size: 0.78rem; color: var(--positive-text); font-weight: 700; display: block; margin-bottom: 4px;">PRECIO AL CLIENTE:</label>
+                                <div class="input-control-box" style="width: 100%;">
+                                    <span>$</span>
+                                    <input type="number" min="0" id="precio_venta_kit" class="cost-input" style="width: 100%; font-size: 1.15rem; color: var(--positive-text); border-color: var(--tendo-green); font-weight: 900;" value="7150" oninput="onInputPrecioVenta()">
+                                </div>
+                            </div>
+                            <div style="text-align: right; background: var(--surface-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 12px;">
+                                <div style="font-size: 0.78rem; color: var(--text-secondary);" id="kit_sugerido_label">Sugerido (HW + $2,350): <strong id="kit_precio_sugerido" style="color: var(--info-text);">$7,150</strong></div>
+                                <div style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px;">Piso (sin utilidad): <strong id="kit_precio_piso" style="color: var(--warning-text);">$6,150</strong></div>
+                                <button type="button" onclick="aplicarPrecioSugeridoKit()" style="background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); border-radius: 6px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">
+                                    Aplicar sugerido
+                                </button>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4;">
+                            * La licencia Eleventa ($1,050 aprox) la paga el cliente directo ($0 costo para ti). Si cambias el costo del CPU, monitor o periféricos, el <strong>Sugerido</strong> se recalcula en automático.
                         </p>
                     </div>
 
                     <div class="admin-card">
                         <div class="card-header-title">
                             <span>2. Costos de Adquisición Reales</span>
-                            <span style="font-size: 0.72rem; color: #64748b;">(Editables)</span>
+                            <span style="font-size: 0.78rem; color: var(--text-muted); text-transform: none; letter-spacing: 0;">Sincronizados con Sueltos</span>
                         </div>
 
                         <div class="input-row">
-                            <span class="input-label">💻 PC SFF Reacondicionada (CPU+Mon+Tecl)</span>
+                            <label class="input-label" for="costo_cpu">🖥️ Solo CPU (SFF / Mini PC)</label>
                             <div class="input-control-box">
                                 <span>$</span>
-                                <input type="number" id="costo_pc" class="cost-input" value="3000" oninput="recalcularKit()">
+                                <input type="number" min="0" id="costo_cpu" class="cost-input" value="2500" oninput="onCostoPcManualChange()">
                             </div>
                         </div>
 
                         <div class="input-row">
-                            <span class="input-label">🖨️ Impresora Térmica 58mm USB</span>
+                            <label class="input-label" for="costo_monitor">🖵 Monitor Normal 19" LED</label>
                             <div class="input-control-box">
                                 <span>$</span>
-                                <input type="number" id="costo_imp58" class="cost-input" value="360" oninput="recalcularKit()">
+                                <input type="number" min="0" id="costo_monitor" class="cost-input" value="700" oninput="recalcularKit()">
                             </div>
                         </div>
 
                         <div class="input-row">
-                            <span class="input-label">🛒 Lector de Códigos 1D USB</span>
+                            <label class="input-label" for="costo_teclado">⌨️ Teclado / Mouse USB</label>
                             <div class="input-control-box">
                                 <span>$</span>
-                                <input type="number" id="costo_lector" class="cost-input" value="300" oninput="recalcularKit()">
+                                <input type="number" min="0" id="costo_teclado" class="cost-input" value="180" oninput="recalcularKit()">
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--info-text); background: var(--info-bg); padding: 8px 10px; border-radius: 8px; margin: 6px 0 10px;">
+                            <span>Subtotal PC Completa (CPU + Monitor + Teclado):</span>
+                            <strong id="kit_subtotal_pc" class="num-tabular">$3,380</strong>
+                        </div>
+
+                        <div class="input-row">
+                            <label class="input-label" for="costo_imp58">🖨️ Impresora Térmica 58mm USB</label>
+                            <div class="input-control-box">
+                                <span>$</span>
+                                <input type="number" min="0" id="costo_imp58" class="cost-input" value="420" oninput="recalcularKit()">
                             </div>
                         </div>
 
                         <div class="input-row">
-                            <span class="input-label">💵 Cajón de Dinero Automático</span>
+                            <label class="input-label" for="costo_lector">🛒 Lector de Códigos 1D USB</label>
                             <div class="input-control-box">
                                 <span>$</span>
-                                <input type="number" id="costo_cajon" class="cost-input" value="550" oninput="recalcularKit()">
+                                <input type="number" min="0" id="costo_lector" class="cost-input" value="300" oninput="recalcularKit()">
                             </div>
                         </div>
 
                         <div class="input-row">
-                            <span class="input-label">⛽ Viáticos / Gasolina de Instalación</span>
+                            <label class="input-label" for="costo_cajon">💵 Cajón de Dinero Automático</label>
                             <div class="input-control-box">
                                 <span>$</span>
-                                <input type="number" id="costo_viaticos" class="cost-input" value="100" oninput="recalcularKit()">
+                                <input type="number" min="0" id="costo_cajon" class="cost-input" value="700" oninput="recalcularKit()">
                             </div>
                         </div>
 
                         <div class="input-row">
-                            <span class="input-label">🛡️ Fondo de Reserva / Garantías</span>
+                            <label class="input-label" for="costo_viaticos">⛽ Viáticos / Gasolina de Instalación</label>
                             <div class="input-control-box">
                                 <span>$</span>
-                                <input type="number" id="costo_garantia" class="cost-input" value="300" oninput="recalcularKit()">
+                                <input type="number" min="0" id="costo_viaticos" class="cost-input" value="100" oninput="recalcularKit()">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <label class="input-label" for="costo_garantia">🛡️ Fondo de Reserva / Garantías (90 días)</label>
+                            <div class="input-control-box">
+                                <span>$</span>
+                                <input type="number" min="0" id="costo_garantia" class="cost-input" value="300" oninput="recalcularKit()">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <label class="input-label" for="costo_operativo">📣 Gastos Operativos del Negocio</label>
+                            <div class="input-control-box">
+                                <span>$</span>
+                                <input type="number" min="0" id="costo_operativo" class="cost-input" value="300" oninput="recalcularKit()">
                             </div>
                         </div>
                     </div>
 
                     <div class="admin-card">
                         <div class="card-header-title">
-                            <span>3. Comisiones a Terceros</span>
+                            <span>3. Comisiones y Mano de Obra Fija</span>
                         </div>
                         
                         <div class="toggle-card">
                             <div class="toggle-info">
-                                <h5>Pagar Comisión a Vendedor (6%)</h5>
+                                <h5>Pagar Comisión a Vendedor ($400 fijos)</h5>
                                 <p>Liquidado contra venta cobrada</p>
                             </div>
-                            <label class="switch">
+                            <label class="switch" aria-label="Pagar comisión a vendedor">
                                 <input type="checkbox" id="check_com_vendedor" checked onchange="recalcularKit()">
                                 <span class="slider"></span>
                             </label>
@@ -760,10 +837,10 @@
 
                         <div class="toggle-card">
                             <div class="toggle-info">
-                                <h5>Pagar a Técnico Instalador (4% + $100 viáticos)</h5>
-                                <p>Si tú instalas, desactívalo y quédate con este dinero</p>
+                                <h5>Pagar a Técnico Instalador ($250 + $100 viáticos)</h5>
+                                <p>Si tú instalas, desactívalo y quédate con los $250</p>
                             </div>
-                            <label class="switch">
+                            <label class="switch" aria-label="Pagar a técnico instalador">
                                 <input type="checkbox" id="check_com_instalador" checked onchange="recalcularKit()">
                                 <span class="slider"></span>
                             </label>
@@ -774,99 +851,103 @@
                 <!-- COLUMNA DER: RADIOGRAFÍA DEL RENDIMIENTO -->
                 <div>
                     <!-- HERO STAT BANNER: PRECIO AL CLIENTE VS COSTOS VS GANANCIA -->
-                    <div class="stat-banner">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <div class="stat-banner" id="kit_stat_banner">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--row-divider);">
                             <div style="text-align: left;">
-                                <div class="stat-label" style="color: #94a3b8;">💵 PRECIO VENTA (AL CLIENTE)</div>
-                                <div style="font-size: 1.9rem; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" id="stat_precio_venta">$7,150</div>
-                                <div style="font-size: 0.72rem; color: #64748b;">Total cobrado por el Kit</div>
+                                <div class="stat-label" style="color: var(--text-secondary);">💵 PRECIO VENTA (AL CLIENTE)</div>
+                                <div style="font-size: 1.9rem; font-weight: 900; color: var(--text-primary); letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" class="num-tabular" id="stat_precio_venta">$7,150</div>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);">Total cobrado por el Kit</div>
                             </div>
                             <div style="text-align: right;">
-                                <div class="stat-label" style="color: #f87171;">📉 COSTOS TOTALES + COMISIONES</div>
-                                <div style="font-size: 1.9rem; font-weight: 900; color: #f87171; letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" id="stat_costo_total">-$5,325</div>
-                                <div style="font-size: 0.72rem; color: #64748b;">HW + Reserva + Viát + Comisiones</div>
+                                <div class="stat-label" style="color: var(--danger-text);">📉 COSTOS TOTALES + COMISIONES</div>
+                                <div style="font-size: 1.9rem; font-weight: 900; color: var(--danger-text); letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" class="num-tabular" id="stat_costo_total">-$6,150</div>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);">HW + Sobres + Comisiones</div>
                             </div>
                         </div>
 
                         <div style="text-align: center;">
-                            <div class="stat-label" style="color: #34d399; font-size: 0.84rem; letter-spacing: 0.1em;">💰 TU GANANCIA NETA EN BOLSA</div>
-                            <div class="stat-value-huge" id="stat_ganancia_neta" style="color: #34d399; font-size: 3.2rem; margin: 4px 0;">$1,825</div>
+                            <div class="stat-label" id="kit_ganancia_label" style="font-size: 0.84rem; letter-spacing: 0.1em;">💰 TU GANANCIA NETA EN BOLSA</div>
+                            <div class="stat-value-huge" id="stat_ganancia_neta">$1,000</div>
                             <div style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; flex-wrap: wrap;">
-                                <span class="badge-margin" id="stat_margen_badge" style="font-size: 0.85rem; padding: 4px 12px;">25.5% Margen Libre</span>
-                                <span class="stat-sub" id="stat_escenario_sub" style="font-size: 0.8rem;">Con Vendedor (6%) e Instalador Externo (4%)</span>
+                                <span class="badge-margin" id="stat_margen_badge">14.0% Margen Libre</span>
+                                <span class="stat-sub" id="stat_escenario_sub">Con Vendedor ($400) e Instalador Externo ($250 + $100)</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="admin-card">
                         <div class="card-header-title">
-                            <span>Desglose Financiero del Kit</span>
+                            <span>Desglose Financiero del Kit (Los 5 Sobres)</span>
                         </div>
 
                         <div class="result-line">
                             <span>Precio Cobrado al Cliente:</span>
-                            <strong style="color: #ffffff;" id="res_precio_cliente">$7,150</strong>
+                            <strong style="color: var(--text-primary);" id="res_precio_cliente">$7,150</strong>
                         </div>
 
                         <div class="result-line">
-                            <span>Costo Hardware (PC + Imp + Lector + Cajón):</span>
-                            <span style="color: #f87171;" id="res_costo_hw">-$4,210</span>
-                        </div>
-
-                        <div class="result-line">
-                            <span>Fondo de Garantía Guardado (90 días):</span>
-                            <span style="color: #fbbf24;" id="res_costo_garantia">-$300</span>
-                        </div>
-
-                        <div class="result-line">
-                            <span>Viáticos / Gasolina de Traslado:</span>
-                            <span style="color: #f87171;" id="res_costo_viaticos">-$100</span>
-                        </div>
-
-                        <div class="result-line" style="background: rgba(255,255,255,0.03); padding: 10px 8px; border-radius: 8px; margin: 4px 0;">
-                            <span style="font-weight: 700;">Margen Operativo Disponible:</span>
-                            <strong style="color: #34d399;" id="res_utilidad_bruta">+$2,540</strong>
+                            <span>Sobre 1 · Hardware (CPU + Mon + Tecl + Perif):</span>
+                            <span style="color: var(--danger-text);" id="res_costo_hw">-$4,800</span>
                         </div>
 
                         <div class="result-line" id="line_com_vendedor">
-                            <span>Comisión Vendedor (6%):</span>
-                            <span style="color: #f87171;" id="res_com_vendedor">-$429</span>
+                            <span>Sobre 2 · Comisión Vendedor (Fija):</span>
+                            <span style="color: var(--danger-text);" id="res_com_vendedor">-$400</span>
                         </div>
 
                         <div class="result-line" id="line_com_instalador">
                             <div>
-                                <span>Mano de Obra Instalador (4%):</span>
-                                <div style="font-size: 0.7rem; color: #94a3b8;" id="sub_instalador_pago">Instalador recibe $386 en total ($286 + $100 viáticos)</div>
+                                <span>Sobre 3 · Instalador + Viáticos:</span>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);" id="sub_instalador_pago">Instalador recibe $350 en total ($250 mano de obra + $100 viáticos)</div>
                             </div>
-                            <span style="color: #f87171;" id="res_com_instalador">-$286</span>
+                            <span style="color: var(--danger-text);" id="res_com_instalador">-$350</span>
+                        </div>
+
+                        <div class="result-line">
+                            <span>Sobre 4 · Fondo de Garantía (90 días):</span>
+                            <span style="color: var(--warning-text);" id="res_costo_garantia">-$300</span>
+                        </div>
+
+                        <div class="result-line">
+                            <span>Sobre 5 · Gastos Operativos del Negocio:</span>
+                            <span style="color: var(--warning-text);" id="res_costo_operativo">-$300</span>
+                        </div>
+
+                        <div class="result-line" style="background: var(--surface-subtle); padding: 10px 8px; border-radius: 8px; margin: 4px 0;">
+                            <span style="font-weight: 700;">Margen si tú vendes e instalas:</span>
+                            <strong style="color: var(--positive-text);" id="res_utilidad_bruta">+$1,650</strong>
                         </div>
 
                         <div class="result-line total-highlight">
-                            <span>UTILIDAD NETA FINAL:</span>
-                            <span style="color: #34d399;" id="res_utilidad_neta">$1,825</span>
+                            <span>UTILIDAD NETA FINAL (TU BOLSA):</span>
+                            <span style="color: var(--positive-text);" id="res_utilidad_neta">$1,000</span>
                         </div>
+
+                        <button type="button" class="btn-copy-summary" id="btn_copy_kit" onclick="copiarResumenKit()">
+                            📋 Copiar resumen del Kit para WhatsApp / Notas
+                        </button>
                     </div>
 
-                    <div class="admin-card" style="background: #0f172a; border-color: #334155;">
+                    <div class="admin-card" style="background: var(--surface-card); border-color: var(--border-color);">
                         <div class="card-header-title" style="margin-bottom: 12px;">
                             <span>🔍 Comparativa de los 4 Escenarios en Vivo</span>
                         </div>
-                        <div style="font-size: 0.82rem; color: #cbd5e1;">
+                        <div style="font-size: 0.84rem; color: var(--text-secondary);">
                             <div class="result-line">
-                                <span>1. Delegas Todo (Vendedor 6% + Instalador 4%):</span>
-                                <strong style="color: #34d399;" id="scen_all">$1,825</strong>
+                                <span>1. Delegas Todo (Vendedor $400 + Instalador $250):</span>
+                                <strong style="color: var(--positive-text);" id="scen_all">$1,000</strong>
                             </div>
                             <div class="result-line">
-                                <span>2. Vendedor Externo (6%) + TÚ Instalas (+4%):</span>
-                                <strong style="color: #38bdf8;" id="scen_you_inst">$2,111</strong>
+                                <span>2. Vendedor Externo ($400) + TÚ Instalas (+$250):</span>
+                                <strong style="color: var(--info-text);" id="scen_you_inst">$1,250</strong>
                             </div>
                             <div class="result-line">
-                                <span>3. Venta Tuya Directa (+6%) + Instalador Externo:</span>
-                                <strong style="color: #38bdf8;" id="scen_you_sell">$2,254</strong>
+                                <span>3. Venta Tuya Directa (+$400) + Instalador Externo:</span>
+                                <strong style="color: var(--info-text);" id="scen_you_sell">$1,400</strong>
                             </div>
-                            <div class="result-line" style="border-top: 1px dashed #334155; margin-top: 6px; padding-top: 8px;">
-                                <span style="font-weight: 800; color: #ffffff;">4. ¡TÚ Haces Todo! (Venta + Instalación):</span>
-                                <strong style="color: #34d399; font-size: 1.05rem;" id="scen_you_all">$2,540</strong>
+                            <div class="result-line" style="border-top: 1px dashed var(--border-strong); margin-top: 6px; padding-top: 8px;">
+                                <span style="font-weight: 800; color: var(--text-primary);">4. ¡TÚ Haces Todo! (Venta + Instalación):</span>
+                                <strong style="color: var(--positive-text); font-size: 1.05rem;" id="scen_you_all">$1,650</strong>
                             </div>
                         </div>
                     </div>
@@ -886,13 +967,17 @@
                     <div class="admin-card">
                         <div class="card-header-title">
                             <span>Arma una Venta de Artículos Sueltos</span>
-                            <button type="button" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; padding:4px 10px; border-radius:6px; font-size:0.75rem; cursor:pointer;" onclick="resetSimuladorSueltos()">
+                            <button type="button" class="btn-outline-muted" onclick="resetSimuladorSueltos()">
                                 Limpiar a $0
                             </button>
                         </div>
-                        <p style="font-size: 0.76rem; color: #94a3b8; margin-bottom: 14px;">
-                            Selecciona cantidades con los botones + y -. Si no seleccionas nada, el total es <strong>$0.00</strong>.
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+                            Nota: Los artículos sueltos no descuentan Sobres 4 y 5 ($300+$300) porque ya incluyen colchón en su fórmula; garantía es en mostrador.
                         </p>
+                        <div style="margin-bottom: 14px;">
+                            <label for="sueltos_search" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Filtrar artículos</label>
+                            <input type="search" id="sueltos_search" class="cost-input" style="width: 100%; text-align: left; font-weight: 600;" placeholder="Buscar pieza (ej. CPU, monitor, impresora, báscula)..." oninput="renderSimuladorPicker()">
+                        </div>
 
                         <!-- ITEMS DISPONIBLES CON STEPPER -->
                         <div id="sueltos_picker_list">
@@ -903,26 +988,60 @@
 
                 <!-- COLUMNA DER: RESULTADOS DE LA VENTA SUELTA -->
                 <div>
-                    <div class="stat-banner">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <!-- SELECTOR DE MODALIDAD DE ENTREGA -->
+                    <div class="admin-card" style="background: var(--surface-card); border-color: var(--border-color); margin-bottom: 16px;">
+                        <div class="card-header-title" style="margin-bottom: 8px;">
+                            <span>🛵 Entrega y Comisión de Venta</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; margin-bottom: 12px;">
+                            <label class="radio-card">
+                                <input type="radio" name="sueltos_entrega" value="recoge" checked onchange="recalcularSueltos()" style="margin-top: 3px;">
+                                <div>
+                                    <strong style="color: var(--text-primary); display: block;">🏢 Cliente Recoge</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.78rem;">Mostrador ($0 flete / $0 viáticos)</span>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="sueltos_entrega" value="instala" onchange="recalcularSueltos()" style="margin-top: 3px;">
+                                <div>
+                                    <strong style="color: var(--positive-text); display: block;">🛵 Instalado (+ $150)</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.78rem;">Cliente paga $150 ($100 a instalador)</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="toggle-card" style="margin-bottom: 0;">
+                            <div class="toggle-info">
+                                <h5>Incluir Comisión de Vendedor</h5>
+                                <p>Desactívalo si la venta la cerraste tú directo</p>
+                            </div>
+                            <label class="switch" aria-label="Incluir comisión de vendedor en sueltos">
+                                <input type="checkbox" id="check_sueltos_vendedor" checked onchange="recalcularSueltos()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="stat-banner" id="sueltos_stat_banner">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--row-divider);">
                             <div style="text-align: left;">
-                                <div class="stat-label" style="color: #94a3b8;">💵 VENTA TOTAL (AL CLIENTE)</div>
-                                <div style="font-size: 1.9rem; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" id="stat_sueltos_venta">$0</div>
-                                <div style="font-size: 0.72rem; color: #64748b;">Total cobrado por piezas</div>
+                                <div class="stat-label" style="color: var(--text-secondary);">💵 COBRADO AL CLIENTE</div>
+                                <div style="font-size: 1.9rem; font-weight: 900; color: var(--text-primary); letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" class="num-tabular" id="stat_sueltos_venta">$0</div>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);" id="stat_sueltos_subtext">Piezas + Flete ($0)</div>
                             </div>
                             <div style="text-align: right;">
-                                <div class="stat-label" style="color: #f87171;">📉 COSTOS + COMISIONES</div>
-                                <div style="font-size: 1.9rem; font-weight: 900; color: #f87171; letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" id="stat_sueltos_costo_total">-$0</div>
-                                <div style="font-size: 0.72rem; color: #64748b;">Piezas + 6% Vend + 4% Inst</div>
+                                <div class="stat-label" style="color: var(--danger-text);">📉 COSTOS + COMISIONES</div>
+                                <div style="font-size: 1.9rem; font-weight: 900; color: var(--danger-text); letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0;" class="num-tabular" id="stat_sueltos_costo_total">-$0</div>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);" id="stat_sueltos_costo_subtext">Costo HW + Comisiones</div>
                             </div>
                         </div>
 
                         <div style="text-align: center;">
-                            <div class="stat-label" style="color: #34d399; font-size: 0.84rem; letter-spacing: 0.1em;">💰 GANANCIA NETA EN PIEZAS SUELTAS</div>
-                            <div class="stat-value-huge" id="stat_sueltos_neta" style="color: #34d399; font-size: 3.2rem; margin: 4px 0;">$0</div>
+                            <div class="stat-label" id="sueltos_ganancia_label" style="font-size: 0.84rem; letter-spacing: 0.1em;">💰 GANANCIA NETA EN PIEZAS SUELTAS</div>
+                            <div class="stat-value-huge" id="stat_sueltos_neta">$0</div>
                             <div style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; flex-wrap: wrap;">
-                                <span class="badge-margin" id="stat_sueltos_margen_badge" style="font-size: 0.85rem; padding: 4px 12px;">0% Margen Libre</span>
-                                <span class="stat-sub" id="stat_sueltos_count" style="font-size: 0.8rem;">0 artículos seleccionados</span>
+                                <span class="badge-margin" id="stat_sueltos_margen_badge">0% Margen Libre</span>
+                                <span class="stat-sub" id="stat_sueltos_count">0 artículos seleccionados</span>
                             </div>
                         </div>
                     </div>
@@ -933,34 +1052,48 @@
                         </div>
 
                         <div class="result-line">
-                            <span>Venta Total al Cliente:</span>
-                            <strong style="color: #ffffff;" id="sueltos_res_venta">$0</strong>
+                            <span>Venta de Piezas:</span>
+                            <span style="color: var(--text-secondary);" id="sueltos_res_piezas">$0</span>
+                        </div>
+
+                        <div class="result-line" id="line_sueltos_flete">
+                            <span>Servicio de Flete e Instalación en Local:</span>
+                            <span style="color: var(--positive-text);" id="sueltos_res_flete">+$0</span>
+                        </div>
+
+                        <div class="result-line" style="border-top: 1px dashed var(--border-strong); margin-top: 4px; padding-top: 6px;">
+                            <span style="font-weight: 800; color: var(--text-primary);">Total Cobrado al Cliente:</span>
+                            <strong style="color: var(--text-primary);" id="sueltos_res_venta">$0</strong>
                         </div>
 
                         <div class="result-line">
                             <span>Costo de Adquisición de Piezas:</span>
-                            <span style="color: #f87171;" id="sueltos_res_costo">-$0</span>
+                            <span style="color: var(--danger-text);" id="sueltos_res_costo">-$0</span>
                         </div>
 
-                        <div class="result-line">
-                            <span>Comisión Vendedor (6%):</span>
-                            <span style="color: #f87171;" id="sueltos_res_com_vend">-$0</span>
+                        <div class="result-line" id="line_sueltos_com_vend">
+                            <span>Comisión Vendedor (por artículo):</span>
+                            <span style="color: var(--danger-text);" id="sueltos_res_com_vend">-$0</span>
                         </div>
 
-                        <div class="result-line">
-                            <span>Pago Instalador / Entrega (4%):</span>
-                            <span style="color: #f87171;" id="sueltos_res_com_inst">-$0</span>
+                        <div class="result-line" id="line_sueltos_pago_inst">
+                            <span>Pago Instalador / Viáticos vuelta:</span>
+                            <span style="color: var(--danger-text);" id="sueltos_res_com_inst">-$0</span>
                         </div>
 
                         <div class="result-line total-highlight">
                             <span>GANANCIA NETA LIBRE:</span>
-                            <span style="color: #34d399;" id="sueltos_res_neta">$0</span>
+                            <span style="color: var(--positive-text);" id="sueltos_res_neta">$0</span>
                         </div>
 
                         <div class="result-line" style="border:none; margin-top: 6px;">
-                            <span style="font-size:0.78rem; color:#94a3b8;">Margen Neto de la Venta:</span>
+                            <span style="font-size:0.82rem; color: var(--text-muted);">Margen Neto de la Venta:</span>
                             <span class="badge-margin" id="sueltos_res_margen">0%</span>
                         </div>
+
+                        <button type="button" class="btn-copy-summary" id="btn_copy_sueltos" onclick="copiarResumenSueltos()">
+                            📋 Copiar cotización de Sueltos para WhatsApp
+                        </button>
                     </div>
                 </div>
 
@@ -981,11 +1114,11 @@
                             <tr>
                                 <th>Artículo / Servicio</th>
                                 <th>Costo Compra</th>
-                                <th>Precio Venta</th>
-                                <th>Ganancia Bruta</th>
-                                <th>Margen Bruto</th>
-                                <th>Comisión Vend (6%)</th>
-                                <th>Comisión Inst (4%)</th>
+                                <th>Precio Mostrador (Recoge)</th>
+                                <th>Precio Instalado (+ $150)</th>
+                                <th>Comisión Vendedor</th>
+                                <th>Neto TENDO (Mostrador)</th>
+                                <th>Neto TENDO (Instalado)</th>
                             </tr>
                         </thead>
                         <tbody id="tabla_maestra_body">
@@ -999,34 +1132,199 @@
     </div>
 
     <script>
+        const STORAGE_KEY = 'tendo_admin_truth_v1';
+
         // FORMATEADOR DE DINERO
         function formatoMoneda(num) {
-            return '$' + Math.round(num).toLocaleString('es-MX');
+            const val = Math.round(num);
+            return (val < 0 ? '-$' : '$') + Math.abs(val).toLocaleString('es-MX');
         }
 
-        // CATÁLOGO OFICIAL DE PRODUCTOS (COSTO BASE, PRECIO DE VENTA OFICIAL)
-        const CATALOGO_ADMIN = [
-            { id: 'pc', name: '💻 PC Reacondicionada SFF Completa', cost: 3000, price: 4800 },
-            { id: 'imp80', name: '🖨️ Impresora Térmica 80mm Pro', cost: 800, price: 1900 },
-            { id: 'imp58', name: '🖨️ Impresora Térmica 58mm Básica', cost: 360, price: 650 },
-            { id: 'lec1d', name: '🛒 Lector de Códigos 1D USB', cost: 300, price: 550 },
-            { id: 'cajon', name: '💵 Cajón de Dinero Automático', cost: 550, price: 950 },
-            { id: 'lecbt', name: '📡 Lector Inalámbrico Bluetooth', cost: 400, price: 650 },
-            { id: 'bascula', name: '⚖️ Báscula Digital USB', cost: 1300, price: 2300 },
-            { id: 'touch', name: '👆 Monitor Touchscreen 15"', cost: 2000, price: 2800 },
-            { id: 'conf_mono', name: '🔧 Configuración Eleventa MonoCaja', cost: 0, price: 700 },
-            { id: 'conf_multi', name: '🔧 Configuración Eleventa MultiCaja', cost: 0, price: 1100 }
+        function leerNumeroPositivo(elId) {
+            const el = document.getElementById(elId);
+            if (!el) return 0;
+            return Math.max(0, parseFloat(el.value) || 0);
+        }
+
+        // CATÁLOGO BASE INMUTABLE PARA RESTAURAR VALORES DE FÁBRICA
+        const CATALOGO_DEFAULT = [
+            { id: 'cpu', cat: 'Cómputo', name: '🖥️ Solo CPU (SFF / Mini PC)', cost: 2500, price: 3300, com: 250, tipo: 'pc' },
+            { id: 'monitor', cat: 'Cómputo', name: '🖵 Monitor Normal 19" LED', cost: 700, price: 1200, com: 100 },
+            { id: 'teclado', cat: 'Cómputo', name: '⌨️ Teclado / Mouse USB', cost: 180, price: 300, com: 40 },
+            { id: 'pc_completa', cat: 'Cómputo', name: '💻 PC Completa (CPU + Mon + Tecl)', cost: 3380, price: 4800, com: 350, tipo: 'pc_completa' },
+            { id: 'imp80', cat: 'Impresión y Escaneo', name: '🖨️ Impresora Térmica 80mm Pro', cost: 1200, price: 2100, com: 150 },
+            { id: 'imp58', cat: 'Impresión y Escaneo', name: '🖨️ Impresora Térmica 58mm Básica', cost: 420, price: 750, com: 80 },
+            { id: 'etiq_pc', cat: 'Impresión y Escaneo', name: '🏷️ Etiquetadora Códigos PC', cost: 540, price: 950, com: 100 },
+            { id: 'lec1d', cat: 'Impresión y Escaneo', name: '🛒 Lector de Códigos 1D USB', cost: 300, price: 550, com: 80 },
+            { id: 'lecbt', cat: 'Impresión y Escaneo', name: '📡 Lector Inalámbrico Bluetooth', cost: 350, price: 650, com: 80 },
+            { id: 'cajon', cat: 'Periféricos y Extras', name: '💵 Cajón de Dinero Automático', cost: 700, price: 1100, com: 80 },
+            { id: 'bascula', cat: 'Periféricos y Extras', name: '⚖️ Báscula Digital USB', cost: 1300, price: 2300, com: 200 },
+            { id: 'touch', cat: 'Periféricos y Extras', name: '👆 Monitor Touchscreen 15"', cost: 2500, price: 3500, com: 200 },
+            { id: 'nobreak', cat: 'Periféricos y Extras', name: '🔋 No Break / Regulador UPS', cost: 600, price: 1050, com: 100 },
+            { id: 'conf_mono', cat: 'Servicios Eleventa', name: '🔧 Configuración Eleventa MonoCaja', cost: 0, price: 700, com: 100 },
+            { id: 'conf_multi', cat: 'Servicios Eleventa', name: '🔧 Configuración Eleventa MultiCaja', cost: 0, price: 1100, com: 150 }
         ];
+
+        let CATALOGO_ADMIN = CATALOGO_DEFAULT.map(item => ({ ...item }));
+
+        const NIVELES_PC = {
+            basica: 1850,
+            estandar: 2500,
+            plus: 3100
+        };
 
         // ESTADO DEL SIMULADOR DE SUELTOS: { [id]: cantidad }
         let sueltosCantidades = {};
 
-        // INICIALIZACIÓN
-        window.addEventListener('DOMContentLoaded', () => {
+        // REDONDEO COMERCIAL A $50
+        function redondear50(num) {
+            return Math.ceil(num / 50) * 50;
+        }
+
+        // FÓRMULA DE SUGERIDO Y PISO POR TIPO DE ARTÍCULO
+        function calcularSugeridoYPiso(item) {
+            if (item.cost <= 0) {
+                return { sugerido: item.price, piso: item.price };
+            }
+            if (item.tipo === 'pc') {
+                const piso = redondear50(item.cost + 650);
+                const sugerido = redondear50(item.cost + 800);
+                return { sugerido, piso };
+            }
+            if (item.tipo === 'pc_completa') {
+                const piso = redondear50(item.cost + 700);
+                const sugerido = redondear50(item.cost + 1420);
+                return { sugerido, piso };
+            }
+            const sugerido = redondear50((item.cost * 1.05) / 0.60);
+            const piso = redondear50((item.cost * 1.05) / 0.70);
+            return { sugerido, piso };
+        }
+
+        // PERSISTENCIA EN LOCALSTORAGE (FUENTE DE VERDAD DIARIA)
+        function guardarEstadoLocal() {
+            try {
+                const payload = {
+                    catalogo: CATALOGO_ADMIN.map(x => ({ id: x.id, cost: x.cost, price: x.price })),
+                    kit: {
+                        tipo: document.getElementById('kitTipoSelect').value,
+                        pcNivel: document.getElementById('kitPcNivelSelect').value,
+                        precioVenta: leerNumeroPositivo('precio_venta_kit'),
+                        viaticos: leerNumeroPositivo('costo_viaticos'),
+                        garantia: leerNumeroPositivo('costo_garantia'),
+                        operativo: leerNumeroPositivo('costo_operativo')
+                    }
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                const pill = document.getElementById('save_status_pill');
+                if (pill) {
+                    const hora = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+                    pill.innerText = `✓ Guardado (${hora})`;
+                }
+            } catch (e) { /* ignore storage errors */ }
+        }
+
+        function cargarEstadoLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (Array.isArray(data.catalogo)) {
+                    data.catalogo.forEach(saved => {
+                        const target = CATALOGO_ADMIN.find(x => x.id === saved.id);
+                        if (target) {
+                            target.cost = Math.max(0, Number(saved.cost) || 0);
+                            target.price = Math.max(0, Number(saved.price) || 0);
+                        }
+                    });
+                }
+                if (data.kit) {
+                    const setVal = (id, v) => {
+                        const el = document.getElementById(id);
+                        if (el && v !== undefined) el.value = v;
+                    };
+                    setVal('kitTipoSelect', data.kit.tipo);
+                    setVal('kitPcNivelSelect', data.kit.pcNivel);
+                    setVal('precio_venta_kit', data.kit.precioVenta);
+                    setVal('costo_viaticos', data.kit.viaticos);
+                    setVal('costo_garantia', data.kit.garantia);
+                    setVal('costo_operativo', data.kit.operativo);
+                }
+                const mapKit = {
+                    cpu: 'costo_cpu',
+                    monitor: 'costo_monitor',
+                    teclado: 'costo_teclado',
+                    imp58: 'costo_imp58',
+                    lec1d: 'costo_lector',
+                    cajon: 'costo_cajon'
+                };
+                Object.entries(mapKit).forEach(([catId, inpId]) => {
+                    const it = CATALOGO_ADMIN.find(x => x.id === catId);
+                    const inp = document.getElementById(inpId);
+                    if (it && inp) inp.value = it.cost;
+                });
+            } catch (e) { /* ignore corrupt storage */ }
+        }
+
+        function restaurarValoresBase() {
+            localStorage.removeItem(STORAGE_KEY);
+            CATALOGO_ADMIN = CATALOGO_DEFAULT.map(item => ({ ...item }));
+            document.getElementById('kitTipoSelect').value = 'mono';
+            document.getElementById('kitPcNivelSelect').value = 'estandar';
+            document.getElementById('precio_venta_kit').value = 7150;
+            document.getElementById('costo_cpu').value = 2500;
+            document.getElementById('costo_monitor').value = 700;
+            document.getElementById('costo_teclado').value = 180;
+            document.getElementById('costo_imp58').value = 420;
+            document.getElementById('costo_lector').value = 300;
+            document.getElementById('costo_cajon').value = 700;
+            document.getElementById('costo_viaticos').value = 100;
+            document.getElementById('costo_garantia').value = 300;
+            document.getElementById('costo_operativo').value = 300;
+            document.getElementById('check_com_vendedor').checked = true;
+            document.getElementById('check_com_instalador').checked = true;
+
             renderSimuladorPicker();
-            renderTablaMaestra();
             recalcularKit();
             recalcularSueltos();
+            renderTablaMaestra();
+            const pill = document.getElementById('save_status_pill');
+            if (pill) pill.innerText = '↺ Valores base restaurados';
+        }
+
+        const THEME_KEY = 'tendo_admin_theme_v1';
+        function aplicarTema(theme) {
+            const root = document.documentElement;
+            const btn = document.getElementById('btn_theme_toggle');
+            if (theme === 'dark') {
+                root.setAttribute('data-theme', 'dark');
+                if (btn) btn.innerText = '☀️ Modo Día';
+            } else {
+                root.removeAttribute('data-theme');
+                if (btn) btn.innerText = '🌙 Modo Noche';
+            }
+        }
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const next = isDark ? 'light' : 'dark';
+            aplicarTema(next);
+            try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        }
+        function cargarTema() {
+            try {
+                const saved = localStorage.getItem(THEME_KEY);
+                aplicarTema(saved === 'dark' ? 'dark' : 'light');
+            } catch (e) { aplicarTema('light'); }
+        }
+
+        // INICIALIZACIÓN
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarTema();
+            cargarEstadoLocal();
+            renderSimuladorPicker();
+            recalcularKit();
+            recalcularSueltos();
+            renderTablaMaestra();
         });
 
         // MANEJO DE TABS
@@ -1037,154 +1335,383 @@
             document.getElementById('view-kit').style.display = tab === 'kit' ? 'block' : 'none';
             document.getElementById('view-sueltos').style.display = tab === 'sueltos' ? 'block' : 'none';
             document.getElementById('view-tabla').style.display = tab === 'tabla' ? 'block' : 'none';
+
+            if (tab === 'sueltos') {
+                recalcularSueltos();
+            } else if (tab === 'tabla') {
+                renderTablaMaestra();
+            }
         }
 
         // ==========================================
         // LÓGICA VISTA 1: ANALIZADOR DE KITS
         // ==========================================
-        function cambiarTipoKit() {
+        function getKitSugeridoYPiso() {
+            const cCPU = leerNumeroPositivo('costo_cpu');
+            const cMon = leerNumeroPositivo('costo_monitor');
+            const cTec = leerNumeroPositivo('costo_teclado');
+            const cImp = leerNumeroPositivo('costo_imp58');
+            const cLec = leerNumeroPositivo('costo_lector');
+            const cCaj = leerNumeroPositivo('costo_cajon');
+
+            const cViat = leerNumeroPositivo('costo_viaticos');
+            const cGar = leerNumeroPositivo('costo_garantia');
+            const cOp = leerNumeroPositivo('costo_operativo');
+
+            const hw = cCPU + cMon + cTec + cImp + cLec + cCaj;
             const tipo = document.getElementById('kitTipoSelect').value;
-            const input = document.getElementById('precio_venta_kit');
-            if (tipo === 'mono') {
-                input.value = 7150;
-            } else if (tipo === 'multi') {
-                input.value = 7350;
+            const extraMulti = tipo === 'multi' ? 200 : 0;
+
+            const sobresYMeta = cViat + 250 + cGar + cOp + 400 + 1000 + extraMulti;
+            const sugerido = redondear50(hw + sobresYMeta);
+            const piso = hw + cViat + 250 + cGar + cOp + 400 + extraMulti;
+            return { sugerido, piso, deltaSugerido: sugerido - hw };
+        }
+
+        function cambiarNivelPcKit() {
+            const nivel = document.getElementById('kitPcNivelSelect').value;
+            if (NIVELES_PC[nivel] !== undefined) {
+                document.getElementById('costo_cpu').value = NIVELES_PC[nivel];
+            }
+            const tipo = document.getElementById('kitTipoSelect').value;
+            if (tipo !== 'custom') {
+                const { sugerido } = getKitSugeridoYPiso();
+                document.getElementById('precio_venta_kit').value = sugerido;
             }
             recalcularKit();
         }
 
+        function onCostoPcManualChange() {
+            const cCPU = leerNumeroPositivo('costo_cpu');
+            const selNivel = document.getElementById('kitPcNivelSelect');
+            if (cCPU === NIVELES_PC.basica) selNivel.value = 'basica';
+            else if (cCPU === NIVELES_PC.estandar) selNivel.value = 'estandar';
+            else if (cCPU === NIVELES_PC.plus) selNivel.value = 'plus';
+            else selNivel.value = 'custom';
+            recalcularKit();
+        }
+
+        function cambiarTipoKit() {
+            const tipo = document.getElementById('kitTipoSelect').value;
+            if (tipo !== 'custom') {
+                const { sugerido } = getKitSugeridoYPiso();
+                document.getElementById('precio_venta_kit').value = sugerido;
+            }
+            recalcularKit();
+        }
+
+        function aplicarPrecioSugeridoKit() {
+            const { sugerido } = getKitSugeridoYPiso();
+            document.getElementById('precio_venta_kit').value = sugerido;
+            recalcularKit();
+        }
+
         function onInputPrecioVenta() {
-            const val = parseFloat(document.getElementById('precio_venta_kit').value) || 0;
+            const val = leerNumeroPositivo('precio_venta_kit');
+            const { sugerido } = getKitSugeridoYPiso();
             const select = document.getElementById('kitTipoSelect');
-            if (val === 7150) {
-                select.value = 'mono';
-            } else if (val === 7350) {
-                select.value = 'multi';
-            } else {
+            if (val !== sugerido && select.value !== 'custom') {
                 select.value = 'custom';
             }
             recalcularKit();
         }
 
-        function recalcularKit() {
-            const precioVenta = parseFloat(document.getElementById('precio_venta_kit').value) || 0;
+        function sincronizarPcCompletaDesdePartes() {
+            const cpu = CATALOGO_ADMIN.find(x => x.id === 'cpu');
+            const mon = CATALOGO_ADMIN.find(x => x.id === 'monitor');
+            const tec = CATALOGO_ADMIN.find(x => x.id === 'teclado');
+            const pcComp = CATALOGO_ADMIN.find(x => x.id === 'pc_completa');
+            if (cpu && mon && tec && pcComp) {
+                pcComp.cost = cpu.cost + mon.cost + tec.cost;
+                const inpCost = document.getElementById('input_costo_pc_completa');
+                if (inpCost && document.activeElement !== inpCost) {
+                    inpCost.value = pcComp.cost;
+                }
+                actualizarBadgesSugeridoSuelto('pc_completa');
+            }
+        }
 
-            const cPC = parseFloat(document.getElementById('costo_pc').value) || 0;
-            const cImp = parseFloat(document.getElementById('costo_imp58').value) || 0;
-            const cLec = parseFloat(document.getElementById('costo_lector').value) || 0;
-            const cCaj = parseFloat(document.getElementById('costo_cajon').value) || 0;
-            const cViat = parseFloat(document.getElementById('costo_viaticos').value) || 0;
-            const cGar = parseFloat(document.getElementById('costo_garantia').value) || 0;
+        function aplicarEstadoSemafaro(bannerEl, badgeEl, netaEl, ganancia, precio, piso, margenPct) {
+            bannerEl.classList.remove('state-warning', 'state-danger');
+            badgeEl.classList.remove('warning', 'danger');
+            if (precio <= 0) {
+                netaEl.style.color = 'var(--positive-text)';
+                badgeEl.innerText = '0% Margen Libre';
+                return;
+            }
+            if (ganancia <= 0) {
+                bannerEl.classList.add('state-danger');
+                badgeEl.classList.add('danger');
+                netaEl.style.color = 'var(--danger-text)';
+                badgeEl.innerText = `⚠️ PÉRDIDA (${margenPct}%)`;
+            } else if (precio < piso) {
+                bannerEl.classList.add('state-warning');
+                badgeEl.classList.add('warning');
+                netaEl.style.color = 'var(--warning-text)';
+                badgeEl.innerText = `⚠️ DEBAJO DEL PISO (${margenPct}%)`;
+            } else {
+                netaEl.style.color = 'var(--positive-text)';
+                badgeEl.innerText = `${margenPct}% Margen Libre`;
+            }
+        }
 
-            const costoHardware = cPC + cImp + cLec + cCaj;
-            // Margen operativo después de hardware, reserva de garantía y viáticos de traslado
-            const margenOperativo = precioVenta - costoHardware - cGar - cViat;
+        function recalcularKit(omitirSyncSueltos = false) {
+            const precioVenta = leerNumeroPositivo('precio_venta_kit');
 
-            // Comisiones
+            const cCPU = leerNumeroPositivo('costo_cpu');
+            const cMon = leerNumeroPositivo('costo_monitor');
+            const cTec = leerNumeroPositivo('costo_teclado');
+            const cImp = leerNumeroPositivo('costo_imp58');
+            const cLec = leerNumeroPositivo('costo_lector');
+            const cCaj = leerNumeroPositivo('costo_cajon');
+            const cViat = leerNumeroPositivo('costo_viaticos');
+            const cGar = leerNumeroPositivo('costo_garantia');
+            const cOp = leerNumeroPositivo('costo_operativo');
+
+            const subtotalPC = cCPU + cMon + cTec;
+            document.getElementById('kit_subtotal_pc').innerText = formatoMoneda(subtotalPC);
+
+            const { sugerido, piso, deltaSugerido } = getKitSugeridoYPiso();
+            document.getElementById('kit_sugerido_label').innerHTML = `Sugerido (HW + ${formatoMoneda(deltaSugerido)}): <strong id="kit_precio_sugerido" style="color: var(--info-text);">${formatoMoneda(sugerido)}</strong>`;
+            document.getElementById('kit_precio_piso').innerText = formatoMoneda(piso);
+
+            if (!omitirSyncSueltos) {
+                const syncItems = [
+                    { id: 'cpu', cost: cCPU },
+                    { id: 'monitor', cost: cMon },
+                    { id: 'teclado', cost: cTec },
+                    { id: 'imp58', cost: cImp },
+                    { id: 'lec1d', cost: cLec },
+                    { id: 'cajon', cost: cCaj }
+                ];
+                syncItems.forEach(s => {
+                    const it = CATALOGO_ADMIN.find(x => x.id === s.id);
+                    if (it) it.cost = s.cost;
+                    const miniInp = document.getElementById(`input_costo_${s.id}`);
+                    if (miniInp && document.activeElement !== miniInp) {
+                        miniInp.value = s.cost;
+                    }
+                    actualizarBadgesSugeridoSuelto(s.id);
+                });
+                sincronizarPcCompletaDesdePartes();
+            }
+
+            const costoHardware = subtotalPC + cImp + cLec + cCaj;
+            const margenOperativo = precioVenta - costoHardware - cGar - cOp - cViat;
+
             const pagaVendedor = document.getElementById('check_com_vendedor').checked;
             const pagaInstalador = document.getElementById('check_com_instalador').checked;
 
-            const comVendedor = pagaVendedor ? (precioVenta * 0.06) : 0;
-            const honorarioInstalador = pagaInstalador ? (precioVenta * 0.04) : 0;
+            const comVendedor = pagaVendedor ? 400 : 0;
+            const honorarioInstalador = pagaInstalador ? 250 : 0;
 
-            // Salidas y costos totales
-            const totalEgresos = costoHardware + cGar + cViat + comVendedor + honorarioInstalador;
-
-            // Ganancia neta real para el dueño
+            const totalEgresos = costoHardware + cGar + cOp + cViat + comVendedor + honorarioInstalador;
             const gananciaNeta = precioVenta - totalEgresos;
             const margenPct = precioVenta > 0 ? ((gananciaNeta / precioVenta) * 100).toFixed(1) : 0;
 
-            // Render en Hero Banner
+            // Hero Banner + Semáforo
             document.getElementById('stat_precio_venta').innerText = formatoMoneda(precioVenta);
             document.getElementById('stat_costo_total').innerText = '-' + formatoMoneda(totalEgresos);
             document.getElementById('stat_ganancia_neta').innerText = formatoMoneda(gananciaNeta);
-            document.getElementById('stat_margen_badge').innerText = `${margenPct}% Margen Libre`;
 
-            // Render en Desglose Detallado
+            aplicarEstadoSemafaro(
+                document.getElementById('kit_stat_banner'),
+                document.getElementById('stat_margen_badge'),
+                document.getElementById('res_utilidad_neta'),
+                gananciaNeta,
+                precioVenta,
+                piso,
+                margenPct
+            );
+
+            // Desglose (Sobres 1 al 5 en orden)
             document.getElementById('res_precio_cliente').innerText = formatoMoneda(precioVenta);
             document.getElementById('res_costo_hw').innerText = '-' + formatoMoneda(costoHardware);
-            document.getElementById('res_costo_viaticos').innerText = '-' + formatoMoneda(cViat);
-            document.getElementById('res_costo_garantia').innerText = '-' + formatoMoneda(cGar);
-            document.getElementById('res_utilidad_bruta').innerText = '+' + formatoMoneda(margenOperativo);
             document.getElementById('res_com_vendedor').innerText = '-' + formatoMoneda(comVendedor);
-            document.getElementById('res_com_instalador').innerText = '-' + formatoMoneda(honorarioInstalador);
+            document.getElementById('res_com_instalador').innerText = '-' + formatoMoneda(honorarioInstalador + cViat);
+            document.getElementById('res_costo_garantia').innerText = '-' + formatoMoneda(cGar);
+            document.getElementById('res_costo_operativo').innerText = '-' + formatoMoneda(cOp);
+            document.getElementById('res_utilidad_bruta').innerText = (margenOperativo >= 0 ? '+' : '') + formatoMoneda(margenOperativo);
             document.getElementById('res_utilidad_neta').innerText = formatoMoneda(gananciaNeta);
 
-            document.getElementById('line_com_vendedor').style.opacity = pagaVendedor ? '1' : '0.4';
-            document.getElementById('line_com_instalador').style.opacity = pagaInstalador ? '1' : '0.4';
+            document.getElementById('line_com_vendedor').style.opacity = pagaVendedor ? '1' : '0.45';
+            document.getElementById('line_com_instalador').style.opacity = pagaInstalador ? '1' : '0.6';
 
             const subInstEl = document.getElementById('sub_instalador_pago');
             if (subInstEl) {
                 if (pagaInstalador) {
-                    subInstEl.innerText = `Instalador recibe ${formatoMoneda(honorarioInstalador + cViat)} en mano (${formatoMoneda(honorarioInstalador)} mano de obra + ${formatoMoneda(cViat)} viáticos)`;
+                    subInstEl.innerText = `Instalador recibe ${formatoMoneda(250 + cViat)} ($250 mano de obra + ${formatoMoneda(cViat)} viáticos)`;
                 } else {
-                    subInstEl.innerText = `Tú te quedas con los ${formatoMoneda(precioVenta * 0.04)} de mano de obra (los ${formatoMoneda(cViat)} son para tu gasolina)`;
+                    subInstEl.innerText = `Tú instalas: te quedas los $250 de mano de obra (${formatoMoneda(cViat)} son para gasolina)`;
                 }
             }
 
             let textoEscenario = '';
             if (pagaVendedor && pagaInstalador) {
-                textoEscenario = 'Con Vendedor (6%) e Instalador Externo (4%)';
+                textoEscenario = 'Con Vendedor ($400) e Instalador Externo ($250 + viáticos)';
             } else if (pagaVendedor && !pagaInstalador) {
-                textoEscenario = 'Con Vendedor (6%) pero TÚ haces la instalación (+4% a tu bolsa)';
+                textoEscenario = 'Con Vendedor ($400) pero TÚ haces la instalación (+$250 a tu bolsa)';
             } else if (!pagaVendedor && pagaInstalador) {
-                textoEscenario = 'Venta tuya directa (+6% a tu bolsa) con instalador externo';
+                textoEscenario = 'Venta tuya directa (+$400 a tu bolsa) con instalador externo';
             } else {
                 textoEscenario = '¡TÚ VENDES Y TÚ INSTALAS! (100% de la utilidad en tu bolsa)';
             }
             document.getElementById('stat_escenario_sub').innerText = textoEscenario;
 
-            // Actualizar tabla comparativa de los 4 escenarios en vivo
-            const baseMargen = precioVenta - costoHardware - cGar - cViat;
-            const com6 = precioVenta * 0.06;
-            const com4 = precioVenta * 0.04;
-
-            const nAll = baseMargen - com6 - com4;
-            const nInst = baseMargen - com6;
-            const nSell = baseMargen - com4;
+            // Tabla comparativa de 4 escenarios
+            const baseMargen = margenOperativo;
+            const nAll = baseMargen - 400 - 250;
+            const nInst = baseMargen - 400;
+            const nSell = baseMargen - 250;
             const nYou = baseMargen;
 
-            const pAll = precioVenta > 0 ? ((nAll / precioVenta) * 100).toFixed(1) : 0;
-            const pInst = precioVenta > 0 ? ((nInst / precioVenta) * 100).toFixed(1) : 0;
-            const pSell = precioVenta > 0 ? ((nSell / precioVenta) * 100).toFixed(1) : 0;
-            const pYou = precioVenta > 0 ? ((nYou / precioVenta) * 100).toFixed(1) : 0;
+            const pct = (v) => precioVenta > 0 ? ((v / precioVenta) * 100).toFixed(1) : 0;
+            document.getElementById('scen_all').innerText = `${formatoMoneda(nAll)} (${pct(nAll)}%)`;
+            document.getElementById('scen_you_inst').innerText = `${formatoMoneda(nInst)} (${pct(nInst)}%)`;
+            document.getElementById('scen_you_sell').innerText = `${formatoMoneda(nSell)} (${pct(nSell)}%)`;
+            document.getElementById('scen_you_all').innerText = `${formatoMoneda(nYou)} (${pct(nYou)}%)`;
 
-            document.getElementById('scen_all').innerText = `${formatoMoneda(nAll)} (${pAll}%)`;
-            document.getElementById('scen_you_inst').innerText = `${formatoMoneda(nInst)} (${pInst}%)`;
-            document.getElementById('scen_you_sell').innerText = `${formatoMoneda(nSell)} (${pSell}%)`;
-            document.getElementById('scen_you_all').innerText = `${formatoMoneda(nYou)} (${pYou}%)`;
+            guardarEstadoLocal();
+
+            if (!omitirSyncSueltos) {
+                recalcularSueltos();
+                renderTablaMaestra();
+            }
         }
 
         // ==========================================
         // LÓGICA VISTA 2: SIMULADOR DE SUELTOS
         // ==========================================
+        function actualizarBadgesSugeridoSuelto(id) {
+            const item = CATALOGO_ADMIN.find(x => x.id === id);
+            const el = document.getElementById(`sugerido_badge_${id}`);
+            if (!item || !el) return;
+            if (item.cost <= 0) {
+                el.innerHTML = `<span style="color: var(--text-muted); font-size:0.78rem;">Servicio (100% margen)</span>`;
+                return;
+            }
+            const { sugerido, piso } = calcularSugeridoYPiso(item);
+            el.innerHTML = `
+                <span style="color: var(--text-secondary); font-size:0.78rem;">Sugerido: <strong style="color: var(--info-text);">${formatoMoneda(sugerido)}</strong> · Piso: <strong style="color:#fbbf24;">${formatoMoneda(piso)}</strong></span>
+                <button type="button" onclick="aplicarSugeridoSuelto('${id}')" style="background:var(--info-bg); color:var(--info-text); border:1px solid var(--info-border); border-radius:6px; padding:2px 9px; font-size:0.78rem; font-weight:700; cursor:pointer;">Aplicar</button>
+            `;
+        }
+
+        function aplicarSugeridoSuelto(id) {
+            const item = CATALOGO_ADMIN.find(x => x.id === id);
+            if (!item) return;
+            const { sugerido } = calcularSugeridoYPiso(item);
+            item.price = sugerido;
+            const inp = document.getElementById(`input_precio_${id}`);
+            if (inp) inp.value = sugerido;
+            guardarEstadoLocal();
+            recalcularSueltos();
+            renderTablaMaestra();
+        }
+
         function renderSimuladorPicker() {
             const container = document.getElementById('sueltos_picker_list');
+            const query = (document.getElementById('sueltos_search')?.value || '').trim().toLowerCase();
             container.innerHTML = '';
 
-            CATALOGO_ADMIN.forEach(item => {
-                const qty = sueltosCantidades[item.id] || 0;
-                const row = document.createElement('div');
-                row.className = 'item-picker-row';
-                row.innerHTML = `
-                    <div>
-                        <div class="picker-title">${item.name}</div>
-                        <div class="picker-pricing" style="margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <span style="color: #94a3b8;">Costo: <strong>${formatoMoneda(item.cost)}</strong></span>
-                            <span style="color: #64748b;">•</span>
-                            <span style="background: rgba(0, 166, 118, 0.12); border: 1px solid rgba(0, 166, 118, 0.3); color: #34d399; padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 0.78rem;">
-                                Venta: ${formatoMoneda(item.price)}
-                            </span>
+            const categorias = ['Cómputo', 'Impresión y Escaneo', 'Periféricos y Extras', 'Servicios Eleventa'];
+            let totalMostrados = 0;
+
+            categorias.forEach(cat => {
+                const itemsCat = CATALOGO_ADMIN.filter(it => it.cat === cat && (!query || it.name.toLowerCase().includes(query)));
+                if (itemsCat.length === 0) return;
+
+                const h = document.createElement('div');
+                h.className = 'category-header';
+                h.innerText = cat;
+                container.appendChild(h);
+
+                itemsCat.forEach(item => {
+                    totalMostrados++;
+                    const qty = sueltosCantidades[item.id] || 0;
+                    const row = document.createElement('div');
+                    row.className = 'item-picker-row';
+                    row.innerHTML = `
+                        <div style="flex: 1; padding-right: 10px;">
+                            <div class="picker-title">${item.name}</div>
+                            <div class="picker-pricing" style="margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <label style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="color: var(--text-muted); font-size: 0.78rem;">Costo:</span>
+                                    <div class="mini-input-box">
+                                        <span style="font-size: 0.78rem; color: var(--text-muted); margin-right: 2px;">$</span>
+                                        <input type="number" min="0" id="input_costo_${item.id}" class="mini-input-field" value="${item.cost}" oninput="actualizarCostoDesdeSuelto('${item.id}', this.value)" style="color: var(--danger-text);">
+                                    </div>
+                                </label>
+                                <span style="color: #475569;">•</span>
+                                <label style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="color: var(--positive-text); font-size: 0.78rem; font-weight: 700;">Venta:</span>
+                                    <div class="mini-input-box" style="border-color: var(--tendo-green);">
+                                        <span style="font-size: 0.78rem; color: var(--positive-text); margin-right: 2px;">$</span>
+                                        <input type="number" min="0" id="input_precio_${item.id}" class="mini-input-field" value="${item.price}" oninput="actualizarPrecioDesdeSuelto('${item.id}', this.value)" style="color: var(--positive-text);">
+                                    </div>
+                                </label>
+                                <span style="color: #475569;">•</span>
+                                <span style="color: var(--text-muted); font-size: 0.78rem;">Com: <strong style="color: var(--danger-text);">$${item.com || 80}</strong></span>
+                            </div>
+                            <div id="sugerido_badge_${item.id}" style="margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
                         </div>
-                    </div>
-                    <div class="stepper-mini">
-                        <button type="button" class="btn-mini-step" onclick="cambiarSueltosQty('${item.id}', -1)">−</button>
-                        <span class="mini-val" id="mini_val_${item.id}">${qty}</span>
-                        <button type="button" class="btn-mini-step" onclick="cambiarSueltosQty('${item.id}', 1)">+</button>
-                    </div>
-                `;
-                container.appendChild(row);
+                        <div class="stepper-mini">
+                            <button type="button" class="btn-mini-step" aria-label="Quitar ${item.name}" onclick="cambiarSueltosQty('${item.id}', -1)">−</button>
+                            <span class="mini-val" id="mini_val_${item.id}">${qty}</span>
+                            <button type="button" class="btn-mini-step" aria-label="Agregar ${item.name}" onclick="cambiarSueltosQty('${item.id}', 1)">+</button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                    actualizarBadgesSugeridoSuelto(item.id);
+                });
             });
+
+            if (totalMostrados === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); font-size:0.85rem; padding:14px 0; text-align:center;">No hay piezas que coincidan con "${query}".</p>`;
+            }
+        }
+
+        // ACTUALIZACIÓN BIDIRECCIONAL DESDE TAB 2 HACIA TAB 1 Y TAB 3
+        function actualizarCostoDesdeSuelto(id, valStr) {
+            const nuevoCosto = Math.max(0, parseFloat(valStr) || 0);
+            const item = CATALOGO_ADMIN.find(x => x.id === id);
+            if (item) {
+                item.cost = nuevoCosto;
+            }
+            actualizarBadgesSugeridoSuelto(id);
+
+            const mapKit = {
+                cpu: 'costo_cpu',
+                monitor: 'costo_monitor',
+                teclado: 'costo_teclado',
+                imp58: 'costo_imp58',
+                lec1d: 'costo_lector',
+                cajon: 'costo_cajon'
+            };
+            if (mapKit[id]) {
+                const elKit = document.getElementById(mapKit[id]);
+                if (elKit && document.activeElement !== elKit) {
+                    elKit.value = nuevoCosto;
+                }
+                if (id === 'cpu' || id === 'monitor' || id === 'teclado') {
+                    sincronizarPcCompletaDesdePartes();
+                }
+            }
+
+            recalcularKit(true);
+            recalcularSueltos();
+            renderTablaMaestra();
+        }
+
+        function actualizarPrecioDesdeSuelto(id, valStr) {
+            const nuevoPrecio = Math.max(0, parseFloat(valStr) || 0);
+            const item = CATALOGO_ADMIN.find(x => x.id === id);
+            if (item) {
+                item.price = nuevoPrecio;
+            }
+            guardarEstadoLocal();
+            recalcularSueltos();
+            renderTablaMaestra();
         }
 
         function cambiarSueltosQty(id, delta) {
@@ -1195,7 +1722,8 @@
             } else {
                 sueltosCantidades[id] = nuevo;
             }
-            document.getElementById(`mini_val_${id}`).innerText = nuevo;
+            const valEl = document.getElementById(`mini_val_${id}`);
+            if (valEl) valEl.innerText = nuevo;
             recalcularSueltos();
         }
 
@@ -1209,41 +1737,134 @@
         }
 
         function recalcularSueltos() {
-            let totalVenta = 0;
+            let totalVentaPiezas = 0;
+            let totalPisoPiezas = 0;
             let totalCosto = 0;
             let totalPiezas = 0;
+            let comVend = 0;
+
+            const pagaVendedor = document.getElementById('check_sueltos_vendedor').checked;
 
             for (const id in sueltosCantidades) {
                 const qty = sueltosCantidades[id];
                 const item = CATALOGO_ADMIN.find(x => x.id === id);
                 if (item && qty > 0) {
-                    totalVenta += item.price * qty;
+                    const { piso } = calcularSugeridoYPiso(item);
+                    totalVentaPiezas += item.price * qty;
+                    totalPisoPiezas += piso * qty;
                     totalCosto += item.cost * qty;
                     totalPiezas += qty;
+                    if (pagaVendedor) {
+                        comVend += (item.com || 80) * qty;
+                    }
                 }
             }
 
-            // Comisiones
-            const comVend = totalVenta * 0.06;
-            const comInst = totalVenta * 0.04;
-            const totalEgresos = totalCosto + comVend + comInst;
-            const gananciaNeta = totalVenta - totalEgresos;
-            const margen = totalVenta > 0 ? ((gananciaNeta / totalVenta) * 100).toFixed(1) : 0;
+            const radioEntrega = document.querySelector('input[name="sueltos_entrega"]:checked');
+            const modoEntrega = radioEntrega ? radioEntrega.value : 'recoge';
+            const fleteCobrado = (modoEntrega === 'instala' && totalPiezas > 0) ? 150 : 0;
+            const pagoInstalador = (modoEntrega === 'instala' && totalPiezas > 0) ? 100 : 0;
 
-            // Render Hero Banner Sueltos
-            document.getElementById('stat_sueltos_venta').innerText = formatoMoneda(totalVenta);
+            const totalCobradoCliente = totalVentaPiezas + fleteCobrado;
+            const totalEgresos = totalCosto + comVend + pagoInstalador;
+            const gananciaNeta = totalCobradoCliente - totalEgresos;
+            const margen = totalCobradoCliente > 0 ? ((gananciaNeta / totalCobradoCliente) * 100).toFixed(1) : 0;
+
+            document.getElementById('stat_sueltos_venta').innerText = formatoMoneda(totalCobradoCliente);
+            document.getElementById('stat_sueltos_subtext').innerText = fleteCobrado > 0 ? `Piezas (${formatoMoneda(totalVentaPiezas)}) + Flete ($150)` : 'Cliente recoge ($0 flete)';
+
             document.getElementById('stat_sueltos_costo_total').innerText = '-' + formatoMoneda(totalEgresos);
+            document.getElementById('stat_sueltos_costo_subtext').innerText = pagoInstalador > 0 ? 'Costo HW + Comisiones + $100 Inst' : (pagaVendedor ? 'Costo HW + Comisiones' : 'Solo Costo HW (Venta directa)');
+
             document.getElementById('stat_sueltos_neta').innerText = formatoMoneda(gananciaNeta);
-            document.getElementById('stat_sueltos_margen_badge').innerText = `${margen}% Margen Libre`;
             document.getElementById('stat_sueltos_count').innerText = `${totalPiezas} piezas seleccionadas`;
 
-            // Render Desglose
-            document.getElementById('sueltos_res_venta').innerText = formatoMoneda(totalVenta);
+            aplicarEstadoSemafaro(
+                document.getElementById('sueltos_stat_banner'),
+                document.getElementById('stat_sueltos_margen_badge'),
+                document.getElementById('sueltos_res_neta'),
+                gananciaNeta,
+                totalVentaPiezas,
+                totalPisoPiezas,
+                margen
+            );
+
+            document.getElementById('sueltos_res_piezas').innerText = formatoMoneda(totalVentaPiezas);
+            document.getElementById('sueltos_res_flete').innerText = fleteCobrado > 0 ? '+' + formatoMoneda(fleteCobrado) : '$0 (No aplica)';
+            document.getElementById('sueltos_res_flete').style.color = fleteCobrado > 0 ? 'var(--positive-text)' : 'var(--text-muted)';
+
+            document.getElementById('sueltos_res_venta').innerText = formatoMoneda(totalCobradoCliente);
             document.getElementById('sueltos_res_costo').innerText = '-' + formatoMoneda(totalCosto);
-            document.getElementById('sueltos_res_com_vend').innerText = '-' + formatoMoneda(comVend);
-            document.getElementById('sueltos_res_com_inst').innerText = '-' + formatoMoneda(comInst);
+            document.getElementById('sueltos_res_com_vend').innerText = pagaVendedor ? '-' + formatoMoneda(comVend) : '$0 (Venta directa)';
+            document.getElementById('line_sueltos_com_vend').style.opacity = pagaVendedor ? '1' : '0.5';
+
+            document.getElementById('sueltos_res_com_inst').innerText = pagoInstalador > 0 ? '-' + formatoMoneda(pagoInstalador) : '$0 (Sin instalación)';
+            document.getElementById('sueltos_res_com_inst').style.color = pagoInstalador > 0 ? 'var(--danger-text)' : 'var(--text-muted)';
+
             document.getElementById('sueltos_res_neta').innerText = formatoMoneda(gananciaNeta);
-            document.getElementById('sueltos_res_margen').innerText = margen + '% libre';
+            const resMargenEl = document.getElementById('sueltos_res_margen');
+            resMargenEl.innerText = margen + '% libre';
+            resMargenEl.classList.remove('warning', 'danger');
+            if (totalPiezas > 0 && gananciaNeta <= 0) resMargenEl.classList.add('danger');
+            else if (totalPiezas > 0 && totalVentaPiezas < totalPisoPiezas) resMargenEl.classList.add('warning');
+        }
+
+        // ==========================================
+        // COPIAR RESUMEN A PORTAPAPELES
+        // ==========================================
+        function copiarAlPortapapeles(texto, btnId) {
+            const btn = document.getElementById(btnId);
+            const original = btn.innerText;
+            const confirmar = () => {
+                btn.innerText = '✅ ¡Resumen copiado al portapapeles!';
+                setTimeout(() => { btn.innerText = original; }, 2200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(confirmar).catch(() => confirmar());
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                confirmar();
+            }
+        }
+
+        function copiarResumenKit() {
+            const selTipo = document.getElementById('kitTipoSelect');
+            const selNivel = document.getElementById('kitPcNivelSelect');
+            const nombreKit = selTipo.options[selTipo.selectedIndex].text;
+            const nombrePc = selNivel.options[selNivel.selectedIndex].text;
+            const precio = document.getElementById('res_precio_cliente').innerText;
+            const hw = document.getElementById('res_costo_hw').innerText;
+            const neta = document.getElementById('res_utilidad_neta').innerText;
+
+            const txt = `📊 *RESUMEN INTERNO TENDO — KIT*\n• Paquete: ${nombreKit}\n• Nivel PC: ${nombrePc}\n• Precio al cliente: *${precio}*\n• Reposición HW: ${hw}\n• Tu ganancia neta: *${neta}*`;
+            copiarAlPortapapeles(txt, 'btn_copy_kit');
+        }
+
+        function copiarResumenSueltos() {
+            const lineas = [];
+            for (const id in sueltosCantidades) {
+                const qty = sueltosCantidades[id];
+                const item = CATALOGO_ADMIN.find(x => x.id === id);
+                if (item && qty > 0) {
+                    lineas.push(`• ${qty}x ${item.name}: ${formatoMoneda(item.price * qty)}`);
+                }
+            }
+            if (lineas.length === 0) {
+                alert('Selecciona al menos un artículo para copiar la cotización.');
+                return;
+            }
+            const radioEntrega = document.querySelector('input[name="sueltos_entrega"]:checked');
+            if (radioEntrega && radioEntrega.value === 'instala') {
+                lineas.push('• 1x 🛵 Entrega e instalación en local: $150');
+            }
+            const total = document.getElementById('sueltos_res_venta').innerText;
+            const txt = `⚡ *COTIZACIÓN TENDO — PIEZAS SUELTAS*\n${lineas.join('\n')}\n*TOTAL: ${total}*`;
+            copiarAlPortapapeles(txt, 'btn_copy_sueltos');
         }
 
         // ==========================================
@@ -1254,20 +1875,24 @@
             tbody.innerHTML = '';
 
             CATALOGO_ADMIN.forEach(item => {
-                const ganancia = item.price - item.cost;
-                const margenPct = item.price > 0 ? ((ganancia / item.price) * 100).toFixed(1) : 0;
-                const comVend = item.price * 0.06;
-                const comInst = item.price * 0.04;
+                const comVend = item.com || 80;
+                const netoMostrador = item.price - item.cost - comVend;
+                const margenNetoMostrador = item.price > 0 ? ((netoMostrador / item.price) * 100).toFixed(1) : 0;
+                const { sugerido, piso } = calcularSugeridoYPiso(item);
+
+                const precioInstalado = item.price + 150;
+                const netoInstalado = precioInstalado - item.cost - comVend - 100;
+                const colorNeto = netoMostrador <= 0 ? 'var(--danger-text)' : (item.price < piso ? 'var(--warning-text)' : 'var(--positive-text)');
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="font-weight: 700;">${item.name}</td>
-                    <td style="color: #94a3b8;">${formatoMoneda(item.cost)}</td>
-                    <td style="font-weight: 800; color: #ffffff;">${formatoMoneda(item.price)}</td>
-                    <td style="color: #34d399; font-weight: 800;">+${formatoMoneda(ganancia)}</td>
-                    <td><span class="badge-margin">${margenPct}%</span></td>
-                    <td style="color: #f87171;">-${formatoMoneda(comVend)}</td>
-                    <td style="color: #f87171;">-${formatoMoneda(comInst)}</td>
+                    <td style="color: var(--text-secondary);">${formatoMoneda(item.cost)}</td>
+                    <td style="font-weight: 800; color: var(--text-primary);">${formatoMoneda(item.price)} <div style="font-size:0.78rem; color: var(--text-muted);">Sug: ${formatoMoneda(sugerido)} · Piso: ${formatoMoneda(piso)}</div></td>
+                    <td style="font-weight: 800; color: var(--info-text);">${formatoMoneda(precioInstalado)}</td>
+                    <td style="color: var(--danger-text);">-${formatoMoneda(comVend)}</td>
+                    <td style="color: ${colorNeto}; font-weight: 800;">+${formatoMoneda(netoMostrador)} <span style="font-size:0.78rem; color: var(--text-muted);">(${margenNetoMostrador}% neto)</span></td>
+                    <td style="color: ${colorNeto}; font-weight: 800;">+${formatoMoneda(netoInstalado)}</td>
                 `;
                 tbody.appendChild(tr);
             });
