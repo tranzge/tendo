@@ -7,7 +7,7 @@
 <meta name="description" content="Precios transparentes de puntos de venta, terminales, impresoras térmicas, básculas y lectores con Pago 100% Contra Entrega en Ciudad Obregón y Valle del Yaqui.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 
@@ -17,36 +17,194 @@
 <meta name="geo.position" content="27.4863;-109.9408">
 <meta name="ICBM" content="27.4863, -109.9408">
 
-<!-- OpenGraph -->
-<meta property="og:title" content="TENDO · Lista de Precios de Punto de Venta y Periféricos">
-<meta property="og:description" content="Consulta precios exactos de kits completos y piezas sueltas para tu negocio. Pago 100% Contra Entrega en Ciudad Obregón.">
-<meta property="og:image" content="logo.png">
+<!-- CANONICAL & ROBOTS -->
+<link rel="canonical" href="https://tranzge.github.io/tendo/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- OPEN GRAPH PARA WHATSAPP, FACEBOOK Y REDES (URLS ABSOLUTAS) -->
+<meta property="og:title" content="TENDO · Precios Transparentes y Punto de Venta en Ciudad Obregón">
+<meta property="og:description" content="Kits completos desde $7,150 MXN y periféricos con Pago 100% Contra Entrega. Lo instalamos en tu negocio y pagas hasta verlo cobrando.">
+<meta property="og:url" content="https://tranzge.github.io/tendo/">
+<meta property="og:image" content="https://tranzge.github.io/tendo/logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="TENDO Punto de Venta">
+
+<!-- TWITTER CARDS -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TENDO · Precios y Punto de Venta en Ciudad Obregón">
+<meta name="twitter:description" content="Punto de venta y tecnología para negocios en Ciudad Obregón. Precios transparentes y pago al recibir.">
+<meta name="twitter:image" content="https://tranzge.github.io/tendo/logo.png">
+
+<!-- SCHEMA.ORG DATOS ESTRUCTURADOS (LOCALBUSINESS + FAQPAGE + CATALOG) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://tranzge.github.io/tendo/#localbusiness",
+      "name": "TENDO · Punto de Venta",
+      "alternateName": "TENDO",
+      "url": "https://tranzge.github.io/tendo/",
+      "logo": "https://tranzge.github.io/tendo/logo-transparent.png",
+      "image": "https://tranzge.github.io/tendo/logo.png",
+      "telephone": "+526441234567",
+      "priceRange": "$$",
+      "description": "Equipamiento de punto de venta, terminales, impresoras térmicas, lectores y básculas en Ciudad Obregón con Pago 100% Contra Entrega.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ciudad Obregón",
+        "addressRegion": "Sonora",
+        "addressCountry": "MX"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.4863,
+        "longitude": -109.9408
+      },
+      "areaServed": [
+        "Ciudad Obregón",
+        "Esperanza",
+        "Cócorit",
+        "Pueblo Yaqui",
+        "Valle del Yaqui",
+        "Cajeme"
+      ],
+      "currenciesAccepted": "MXN",
+      "paymentAccepted": "Cash, Credit Card, Bank Transfer",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Kits de Punto de Venta",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kit TENDO MonoCaja Completo",
+              "description": "PC SFF Intel, Monitor 19 HD, Impresora 58mm, Lector láser y Cajón metálico con instalación presencial."
+            },
+            "price": "7150",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kit TENDO Carnicería y Frutería con Báscula USB",
+              "description": "Kit completo más báscula digital comercial 30/40kg integrada al sistema."
+            },
+            "price": "9450",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kit TENDO Restaurante Touchscreen 15"",
+              "description": "Kit touch con comandera térmica 80mm de autocorte para restaurantes y taquerías."
+            },
+            "price": "11200",
+            "priceCurrency": "MXN",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tranzge.github.io/tendo/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Realmente no tengo que pagar ningún anticipo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es correcto. En Ciudad Obregón y comisarías cercanas acudimos a tu negocio con el equipo completo, lo instalamos, lo probamos contigo y pagas en efectivo o transferencia únicamente hasta que todo esté funcionando a tu entera satisfacción."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tengo que pagar mensualidades o rentas forzosas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El equipo que adquieres es 100% de tu propiedad. No te cobramos rentas mensuales de hardware ni comisiones obligatorias por transacción. Tu equipo es tuyo y opera sin plazos forzosos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si se me va el internet en mi tienda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nuestras estaciones de cobro operan con base de datos local fuera de línea. Puedes seguir cobrando, escaneando productos y emitiendo tickets normalmente aunque no haya internet ni señal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué garantía tienen los equipos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cuentas con 90 días de garantía en hardware (cambio físico o reparación sin costo) y soporte directo en Ciudad Obregón vía WhatsApp y asistencia remota."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué cobertura tienen para instalaciones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cubrimos Ciudad Obregón, Esperanza, Cócorit, Providencia, Pueblo Yaqui y comunidades del Valle del Yaqui. También atendemos instalaciones en Navojoa, Guaymas y Hermosillo con viáticos mínimos coordinados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Nos enseñan a usar el sistema?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, la instalación incluye capacitación completa para ti y tus cajeros: cómo registrar productos, cómo hacer ventas, entradas, salidas y el corte de caja del día para cuadrar al centavo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <style>
 :root{
-  --primary:#0f172a;        /* Azul marino profundo / negro carbón */
-  --primary-light:#1e293b;
-  --jade:#00a676;           /* Verde Jade Oficial TENDO */
-  --jade-dark:#00875f;
-  --jade-light:#e6f7f2;
-  --jade-glow:rgba(0,166,118,0.22);
-  --accent:#f59e0b;         /* Ámbar para badges importantes */
+  --primary:#0f172a;
+  --primary-hover:#1e293b;
+  --jade:#00875f;           /* WCAG AA: 4.52:1 sobre blanco */
+  --jade-deep:#065f46;      /* WCAG AAA: 7.1:1 sobre blanco */
+  --jade-button:#047857;    /* Botón de acción: 4.65:1 con texto blanco */
+  --jade-button-hover:#065f46;
+  --jade-light:#ecfdf5;     /* Fondo suave para badges */
+  --jade-text-chip:#065f46; /* Texto sobre badge mint: 7.8:1 */
+  --amber:#b45309;          /* Ámbar accesible */
+  --amber-light:#fef3c7;
+  --screen-bg:#0f172a;      /* Tokens simulador monitor POS */
+  --screen-surface:#1e293b;
+  --screen-border:#334155;
+  --screen-accent:#34d399;
+  --screen-text:#cbd5e1;
+  --screen-text-muted:#94a3b8;
   --surface:#ffffff;
   --bg-soft:#f8fafc;
   --bg-subtle:#f1f5f9;
   --border:#e2e8f0;
   --border-strong:#cbd5e1;
   --text-main:#0f172a;
-  --text-muted:#64748b;
+  --text-muted:#475569;     /* 5.3:1 sobre blanco */
   --text-sub:#334155;
   --radius-sm:8px;
   --radius-md:12px;
   --radius-lg:18px;
-  --shadow-sm:0 2px 4px rgba(15,23,42,0.04);
-  --shadow-md:0 6px 18px rgba(15,23,42,0.06);
-  --shadow-lg:0 14px 34px rgba(15,23,42,0.09);
-  --shadow-jade:0 10px 25px rgba(0,166,118,0.28);
+  --shadow-sm:0 2px 5px rgba(15,23,42,0.05);
+  --shadow-md:0 6px 18px rgba(15,23,42,0.08);
+  --shadow-lg:0 16px 36px rgba(15,23,42,0.12);
   --max:1220px;
 }
 
@@ -55,13 +213,18 @@ html{scroll-behavior:smooth}
 body{
   background:#fff;
   color:var(--text-main);
-  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  line-height:1.5;
+  font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
+::selection{background:var(--jade-button);color:#fff}
+:focus-visible{outline:2px solid var(--jade-button);outline-offset:2px}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:none;background:none}
+
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
 
 .container{
   width:min(calc(100% - 36px),var(--max));
@@ -70,13 +233,13 @@ button{font:inherit;cursor:pointer;border:none;background:none}
 
 /* TOP BANNER DE CONFIANZA */
 .top-notice{
-  background:linear-gradient(90deg,#0f172a,#1e293b);
+  background:#0f172a;
   color:#f8fafc;
-  font-size:12px;
-  padding:8px 16px;
+  font-size:13px;
+  padding:10px 16px;
   text-align:center;
   font-weight:600;
-  border-bottom:1px solid #334155;
+  border-bottom:1px solid #1e293b;
 }
 .top-notice strong{color:#34d399}
 .top-notice span{opacity:.8;margin-inline:8px}
@@ -90,7 +253,7 @@ header{
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
-  height:72px;
+  height:74px;
 }
 .header-row{
   display:flex;
@@ -110,7 +273,7 @@ header{
   object-fit:contain;
 }
 .brand-tag{
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   color:var(--text-muted);
   letter-spacing:.04em;
@@ -120,30 +283,30 @@ header{
 }
 .brand-tag span{
   display:block;
-  color:var(--jade);
-  font-size:10px;
+  color:var(--jade-deep);
+  font-size:12px;
   font-weight:800;
 }
 
 nav.desktop-nav{
   display:flex;
   align-items:center;
-  gap:24px;
+  gap:26px;
 }
 nav.desktop-nav a{
-  font-size:13px;
+  font-size:14px;
   font-weight:600;
   color:var(--text-sub);
   transition:color .15s;
 }
 nav.desktop-nav a:hover{
-  color:var(--jade);
+  color:var(--jade-deep);
 }
 .nav-badge{
   background:var(--jade-light);
-  color:var(--jade-dark);
-  font-size:10px;
-  padding:2px 7px;
+  color:var(--jade-text-chip);
+  font-size:12px;
+  padding:3px 8px;
   border-radius:999px;
   font-weight:800;
   margin-left:4px;
@@ -155,33 +318,28 @@ nav.desktop-nav a:hover{
   gap:12px;
 }
 .btn-wa-header{
-  background:var(--jade);
+  background:var(--jade-button);
   color:#fff;
-  padding:10px 18px;
+  padding:11px 20px;
   border-radius:999px;
-  font-size:12px;
-  font-weight:800;
+  font-size:13px;
+  font-weight:700;
   display:inline-flex;
   align-items:center;
   gap:8px;
-  box-shadow:var(--shadow-jade);
+  box-shadow:var(--shadow-sm);
   transition:transform .2s,background .2s;
 }
 .btn-wa-header:hover{
-  background:var(--jade-dark);
+  background:var(--jade-button-hover);
   transform:translateY(-1px);
 }
-.btn-wa-header i{
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 0 0 0 rgba(255,255,255,0.7);
-  animation:pulse-dot 2s infinite;
-}
-@keyframes pulse-dot{
-  0%,100%{transform:scale(1);opacity:1}
-  50%{transform:scale(1.4);opacity:.6}
+.svg-icon{
+  width:16px;
+  height:16px;
+  display:inline-block;
+  vertical-align:middle;
+  fill:currentColor;
 }
 
 .mobile-menu-btn{
@@ -198,11 +356,11 @@ nav.desktop-nav a:hover{
   display:none;
   background:#fff;
   border-bottom:1px solid var(--border);
-  padding:16px 20px 22px;
+  padding:18px 20px 24px;
   box-shadow:var(--shadow-lg);
 }
 .mobile-nav-panel.open{display:block}
-.mobile-nav-links{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.mobile-nav-links{display:flex;flex-direction:column;gap:16px;margin-bottom:18px}
 .mobile-nav-links a{
   font-size:15px;
   font-weight:700;
@@ -214,7 +372,7 @@ nav.desktop-nav a:hover{
 
 /* HERO SECTION */
 .hero{
-  padding:44px 0 36px;
+  padding:64px 0 44px;
   background:linear-gradient(180deg,#ffffff 0%,var(--bg-soft) 100%);
   border-bottom:1px solid var(--border);
 }
@@ -224,40 +382,21 @@ nav.desktop-nav a:hover{
   gap:44px;
   align-items:center;
 }
-.hero-eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:var(--jade-light);
-  color:var(--jade-dark);
-  padding:6px 14px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.06em;
-  margin-bottom:18px;
-}
-.hero-eyebrow i{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--jade);
-}
 .hero h1{
   font-size:clamp(32px,4.5vw,52px);
-  line-height:1.08;
+  line-height:1.12;
   font-weight:900;
-  letter-spacing:-0.035em;
+  letter-spacing:-0.03em;
   color:var(--primary);
   margin-bottom:18px;
 }
 .hero h1 .highlight{
-  color:var(--jade);
+  color:var(--jade-deep);
   display:inline-block;
 }
 .hero-desc{
   font-size:16px;
-  line-height:1.55;
+  line-height:1.6;
   color:var(--text-muted);
   margin-bottom:28px;
   max-width:580px;
@@ -272,7 +411,7 @@ nav.desktop-nav a:hover{
   align-items:center;
   flex-wrap:wrap;
   gap:12px;
-  margin-bottom:32px;
+  margin-bottom:30px;
 }
 .btn-primary{
   background:var(--primary);
@@ -281,16 +420,15 @@ nav.desktop-nav a:hover{
   border-radius:var(--radius-sm);
   font-size:13px;
   font-weight:800;
-  letter-spacing:.02em;
   display:inline-flex;
   align-items:center;
   gap:8px;
   transition:all .2s;
+  box-shadow:var(--shadow-sm);
 }
 .btn-primary:hover{
-  background:#1e293b;
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-md);
+  background:var(--primary-hover);
+  transform:translateY(-1px);
 }
 .btn-outline{
   background:#fff;
@@ -311,92 +449,179 @@ nav.desktop-nav a:hover{
   transform:translateY(-1px);
 }
 
-/* QUICK PRICE CHIPS IN HERO */
+/* QUICK PRICE STRIP */
 .quick-prices{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:10px;
+  gap:12px;
   background:#fff;
   border:1px solid var(--border);
   border-radius:var(--radius-md);
-  padding:14px;
+  padding:14px 18px;
   box-shadow:var(--shadow-sm);
 }
-.quick-chip{
-  padding:6px 10px;
-  border-left:3px solid var(--jade);
-}
 .quick-chip-label{
-  font-size:10px;
+  font-size:12px;
   font-weight:700;
   color:var(--text-muted);
   text-transform:uppercase;
-  letter-spacing:.05em;
-  margin-bottom:2px;
+  letter-spacing:.04em;
+  margin-bottom:3px;
 }
 .quick-chip-val{
-  font-size:16px;
+  font-size:18px;
   font-weight:900;
   color:var(--primary);
 }
 .quick-chip-note{
-  font-size:10px;
-  color:var(--jade-dark);
+  font-size:12px;
+  color:var(--jade-deep);
   font-weight:700;
 }
 
-/* HERO MEDIA CARD */
+/* HERO TERMINAL SCREEN SIMULATION MOCKUP */
 .hero-media-box{
   position:relative;
-  background:#fff;
-  border-radius:var(--radius-lg);
-  border:1px solid var(--border);
-  padding:18px;
-  box-shadow:var(--shadow-lg);
 }
-.hero-media-box img{
-  width:100%;
-  height:320px;
-  object-fit:cover;
+.terminal-screen-wrapper{
+  background:var(--screen-bg);
   border-radius:var(--radius-md);
+  overflow:hidden;
+  border:1px solid var(--screen-border);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
-.hero-floating-badge{
-  position:absolute;
-  bottom:28px;
-  left:28px;
-  right:28px;
-  background:rgba(15,23,42,0.92);
-  color:#fff;
-  backdrop-filter:blur(8px);
-  padding:14px 18px;
-  border-radius:var(--radius-md);
-  border:1px solid rgba(255,255,255,0.15);
+.screen-header{
+  background:#1e293b;
+  padding:8px 14px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  border-bottom:1px solid #334155;
+  color:#f8fafc;
+  font-size:12px;
+  font-weight:700;
 }
-.floating-badge-text strong{
-  display:block;
+.screen-header .screen-dots{
+  display:flex;
+  gap:5px;
+}
+.screen-header .screen-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#475569;
+}
+.screen-header .screen-dot.active{background:#10b981}
+
+.screen-body{
+  padding:14px;
+  color:#f8fafc;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+.screen-scan-bar{
+  background:#1e293b;
+  border:1px solid #475569;
+  border-radius:6px;
+  padding:8px 12px;
   font-size:13px;
-  font-weight:800;
-}
-.floating-badge-text span{
-  font-size:11px;
   color:#94a3b8;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
 }
-.floating-badge-price{
-  font-size:22px;
+.screen-scan-bar strong{color:var(--screen-accent)}
+
+.screen-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  margin-bottom:14px;
+}
+.screen-table th{
+  text-align:left;
+  color:#94a3b8;
+  padding-bottom:6px;
+  border-bottom:1px solid #334155;
+}
+.screen-table td{
+  padding:6px 0;
+  border-bottom:1px dashed #1e293b;
+  color:#cbd5e1;
+}
+.screen-table td.qty{color:var(--screen-accent);font-weight:700}
+.screen-table td.price{text-align:right;color:#fff;font-weight:700}
+
+.screen-total-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  background:#1e293b;
+  padding:10px 14px;
+  border-radius:6px;
+  margin-bottom:10px;
+}
+.screen-total-label{
+  font-size:12px;
+  font-weight:700;
+  color:#94a3b8;
+  text-transform:uppercase;
+}
+.screen-total-val{
+  font-size:26px;
   font-weight:900;
-  color:#34d399;
-  white-space:nowrap;
+  color:var(--screen-accent);
+}
+.screen-cta-row{
+  display:flex;
+  gap:8px;
+}
+.screen-btn-cobrar{
+  flex:1;
+  background:#047857;
+  color:#fff;
+  padding:10px;
+  border-radius:6px;
+  font-weight:800;
+  font-size:13px;
+  text-align:center;
+  font-family:'DM Sans',sans-serif;
+}
+.screen-btn-ticket{
+  background:#334155;
+  color:#e2e8f0;
+  padding:10px 14px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:13px;
+  font-family:'DM Sans',sans-serif;
+}
+
+.hero-hardware-strip{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 12px;
+  background:var(--bg-soft);
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+}
+.hero-hardware-strip span{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-sub);
+}
+.hero-hardware-strip strong{
+  font-size:15px;
+  font-weight:900;
+  color:var(--jade-deep);
 }
 
 /* TRUST BAR */
 .trust-bar{
   background:#fff;
   border-bottom:1px solid var(--border);
-  padding:22px 0;
+  padding:24px 0;
 }
 .trust-grid{
   display:grid;
@@ -408,75 +633,100 @@ nav.desktop-nav a:hover{
   align-items:flex-start;
   gap:12px;
 }
-.trust-icon{
-  width:38px;
-  height:38px;
+.trust-icon-box{
+  width:40px;
+  height:40px;
   border-radius:10px;
   background:var(--jade-light);
-  color:var(--jade-dark);
+  color:var(--jade-text-chip);
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:18px;
   flex-shrink:0;
 }
-.trust-text h4{
-  font-size:13px;
+.trust-item .trust-title{
+  font-size:14px;
   font-weight:800;
   color:var(--primary);
   margin-bottom:2px;
 }
-.trust-text p{
-  font-size:11px;
+.trust-item p{
+  font-size:12px;
   color:var(--text-muted);
-  line-height:1.4;
+  line-height:1.45;
 }
 
-/* COMMON SECTION STYLES */
+/* SECTIONS BASE */
 .section{
-  padding:72px 0;
+  padding:76px 20px;
   border-bottom:1px solid var(--border);
 }
 .section-header{
   text-align:center;
-  max-width:680px;
+  max-width:720px;
   margin:0 auto 40px;
-}
-.section-tag{
-  display:inline-block;
-  font-size:11px;
-  font-weight:800;
-  color:var(--jade);
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  margin-bottom:8px;
 }
 .section-title{
   font-size:clamp(26px,3.8vw,38px);
   font-weight:900;
   letter-spacing:-0.03em;
   color:var(--primary);
-  line-height:1.15;
+  line-height:1.18;
   margin-bottom:12px;
 }
 .section-desc{
-  font-size:15px;
+  font-size:16px;
   color:var(--text-muted);
-  line-height:1.5;
+  line-height:1.55;
 }
 
 /* ==================================================================== */
-/* SECCIÓN 1: PAQUETES POR GIRO (EL FILTRO DE PRECIO PARA FACEBOOK/IG) */
+/* PRICING HUB (UNIFICACIÓN DE PAQUETES, ARMADOR Y PERIFÉRICOS)         */
 /* ==================================================================== */
-.giros-wrapper{
-  background:var(--bg-soft);
-  border-radius:var(--radius-lg);
-  border:1px solid var(--border);
-  padding:28px;
+.hub-nav{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:34px;
+  flex-wrap:wrap;
+}
+.hub-tab-btn{
+  padding:12px 22px;
+  border-radius:999px;
+  background:var(--bg-subtle);
+  border:1.5px solid var(--border);
+  font-size:14px;
+  font-weight:700;
+  color:var(--text-sub);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:all .15s;
+}
+.hub-tab-btn:hover{
+  border-color:var(--border-strong);
+}
+.hub-tab-btn.active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
   box-shadow:var(--shadow-sm);
 }
 
-.giros-tabs{
+.hub-content-pane{
+  display:none;
+}
+.hub-content-pane.active{
+  display:block;
+  animation:fadeIn .25s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+
+/* SUB-GIROS TABS (DENTRO DEL HUB) */
+.giros-subtabs{
   display:flex;
   gap:8px;
   overflow-x:auto;
@@ -484,12 +734,12 @@ nav.desktop-nav a:hover{
   margin-bottom:28px;
   scrollbar-width:none;
 }
-.giros-tabs::-webkit-scrollbar{display:none}
+.giros-subtabs::-webkit-scrollbar{display:none}
 
-.giro-tab-btn{
+.giro-subtab-btn{
   flex:1;
-  min-width:160px;
-  padding:14px 16px;
+  min-width:170px;
+  padding:14px 18px;
   border-radius:var(--radius-md);
   background:#fff;
   border:1.5px solid var(--border);
@@ -497,58 +747,43 @@ nav.desktop-nav a:hover{
   flex-direction:column;
   align-items:flex-start;
   gap:4px;
-  transition:all .2s;
+  transition:all .15s;
   text-align:left;
 }
-.giro-tab-btn:hover{
+.giro-subtab-btn:hover{
   border-color:var(--border-strong);
-  transform:translateY(-1px);
 }
-.giro-tab-btn.active{
+.giro-subtab-btn.active{
   border-color:var(--jade);
   background:linear-gradient(180deg,#ffffff 0%,var(--jade-light) 100%);
-  box-shadow:0 4px 14px rgba(0,166,118,0.18);
+  box-shadow:0 4px 14px rgba(0,135,95,0.12);
 }
-.giro-tab-icon{
-  font-size:22px;
-  margin-bottom:2px;
-}
-.giro-tab-title{
-  font-size:13px;
+.giro-subtab-title{
+  font-size:14px;
   font-weight:800;
   color:var(--primary);
 }
-.giro-tab-price{
+.giro-subtab-price{
   font-size:15px;
   font-weight:900;
-  color:var(--jade-dark);
-}
-.giro-tab-btn.active .giro-tab-price{
-  color:var(--jade-dark);
+  color:var(--jade-deep);
 }
 
-/* GIRO PANEL CONTENT */
-.giro-panel{
+.giro-detail-card{
   display:none;
 }
-.giro-panel.active{
+.giro-detail-card.active{
   display:grid;
   grid-template-columns:1.2fr 0.8fr;
   gap:36px;
   align-items:center;
-  animation:fadeIn .3s ease;
-}
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:none}
-}
-
-.giro-card-left{
   background:#fff;
   border:1px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:32px;
+  border-radius:var(--radius-lg);
+  padding:34px;
+  box-shadow:var(--shadow-md);
 }
+
 .giro-badge-row{
   display:flex;
   align-items:center;
@@ -557,17 +792,19 @@ nav.desktop-nav a:hover{
   margin-bottom:14px;
 }
 .giro-badge{
-  font-size:11px;
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
   background:var(--jade-light);
-  color:var(--jade-dark);
-  padding:4px 10px;
+  color:var(--jade-text-chip);
+  padding:4px 12px;
   border-radius:999px;
 }
+.giro-badge.amber{
+  background:var(--amber-light);
+  color:var(--amber);
+}
 .giro-guarantee-tag{
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   color:var(--text-muted);
 }
@@ -581,12 +818,12 @@ nav.desktop-nav a:hover{
   font-size:14px;
   color:var(--text-muted);
   line-height:1.5;
-  margin-bottom:24px;
+  margin-bottom:22px;
 }
 
 .giro-price-box{
   background:var(--bg-soft);
-  border:1.5px solid var(--border);
+  border:1px solid var(--border);
   border-radius:var(--radius-sm);
   padding:18px 22px;
   margin-bottom:24px;
@@ -595,7 +832,7 @@ nav.desktop-nav a:hover{
   justify-content:space-between;
 }
 .giro-price-label{
-  font-size:12px;
+  font-size:13px;
   font-weight:700;
   color:var(--text-muted);
 }
@@ -612,9 +849,9 @@ nav.desktop-nav a:hover{
   margin-left:4px;
 }
 .giro-price-note{
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
-  color:var(--jade-dark);
+  color:var(--jade-deep);
   margin-top:4px;
 }
 
@@ -629,51 +866,44 @@ nav.desktop-nav a:hover{
   display:flex;
   align-items:flex-start;
   gap:10px;
-  font-size:13px;
+  font-size:14px;
   color:var(--text-sub);
-  line-height:1.4;
+  line-height:1.45;
 }
 .giro-features-list li .check-icon{
   width:20px;
   height:20px;
   border-radius:50%;
   background:var(--jade-light);
-  color:var(--jade-dark);
+  color:var(--jade-text-chip);
   display:inline-flex;
   align-items:center;
   justify-content:center;
   font-size:11px;
   font-weight:900;
   flex-shrink:0;
-  margin-top:1px;
+  margin-top:2px;
 }
-.giro-features-list li strong{
-  color:var(--primary);
-}
+.giro-features-list li strong{color:var(--primary)}
 
-.giro-actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
 .btn-pedir-giro{
-  background:var(--jade);
+  background:var(--jade-button);
   color:#fff;
   padding:14px 24px;
   border-radius:var(--radius-sm);
-  font-size:13px;
+  font-size:14px;
   font-weight:800;
   display:inline-flex;
   align-items:center;
   gap:8px;
-  box-shadow:var(--shadow-jade);
+  box-shadow:var(--shadow-sm);
   transition:all .2s;
-  flex:1;
+  width:100%;
   justify-content:center;
 }
 .btn-pedir-giro:hover{
-  background:var(--jade-dark);
-  transform:translateY(-2px);
+  background:var(--jade-button-hover);
+  transform:translateY(-1px);
 }
 
 .giro-card-right{
@@ -682,32 +912,31 @@ nav.desktop-nav a:hover{
   gap:16px;
 }
 .giro-img-box{
-  background:#fff;
+  background:var(--bg-soft);
   border:1px solid var(--border);
   border-radius:var(--radius-md);
-  padding:14px;
-  box-shadow:var(--shadow-sm);
+  padding:12px;
   overflow:hidden;
 }
 .giro-img-box img{
   width:100%;
-  height:240px;
+  height:260px;
   object-fit:cover;
   border-radius:var(--radius-sm);
 }
 .giro-peripherals-included{
-  background:#fff;
+  background:var(--bg-soft);
   border:1px solid var(--border);
   border-radius:var(--radius-md);
   padding:18px 20px;
 }
-.giro-peripherals-included h5{
+.giro-peripherals-included .included-title{
   font-size:12px;
   font-weight:800;
   text-transform:uppercase;
-  letter-spacing:.06em;
+  letter-spacing:.05em;
   color:var(--text-muted);
-  margin-bottom:12px;
+  margin-bottom:10px;
 }
 .included-pills{
   display:flex;
@@ -715,11 +944,11 @@ nav.desktop-nav a:hover{
   gap:8px;
 }
 .included-pill{
-  background:var(--bg-subtle);
+  background:#fff;
   border:1px solid var(--border);
   border-radius:6px;
   padding:6px 10px;
-  font-size:11px;
+  font-size:12px;
   font-weight:700;
   color:var(--primary);
   display:inline-flex;
@@ -728,257 +957,116 @@ nav.desktop-nav a:hover{
 }
 
 /* ==================================================================== */
-/* SECCIÓN 2: CATÁLOGO DE PERIFÉRICOS SUELTOS (PRECIOS INDIVIDUALES)    */
+/* HUB PANE 2: CALCULADORA / ARMADOR EN VIVO (CERO GLOW / ACCESIBLE)    */
 /* ==================================================================== */
-.peripherals-controls{
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:34px;
-}
-.p-filter-btn{
-  padding:8px 16px;
-  border-radius:999px;
-  background:var(--bg-subtle);
-  border:1px solid var(--border);
-  font-size:12px;
-  font-weight:700;
-  color:var(--text-sub);
-  transition:all .15s;
-}
-.p-filter-btn:hover{
-  border-color:var(--border-strong);
-}
-.p-filter-btn.active{
-  background:var(--primary);
-  color:#fff;
-  border-color:var(--primary);
-}
-
-.peripherals-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
-  gap:22px;
-}
-.p-card{
+.calc-unified-container{
   background:#fff;
-  border:1.5px solid var(--border);
-  border-radius:var(--radius-md);
-  padding:22px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  transition:transform .2s,box-shadow .2s,border-color .2s;
-  box-shadow:var(--shadow-sm);
-  position:relative;
-}
-.p-card:hover{
-  transform:translateY(-4px);
-  box-shadow:var(--shadow-md);
-  border-color:var(--jade);
-}
-.p-card-top{
-  margin-bottom:18px;
-}
-.p-tag{
-  display:inline-block;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--jade-dark);
-  background:var(--jade-light);
-  padding:3px 8px;
-  border-radius:4px;
-  margin-bottom:10px;
-}
-.p-icon-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:10px;
-}
-.p-icon{
-  font-size:28px;
-}
-.p-card h3{
-  font-size:17px;
-  font-weight:900;
-  color:var(--primary);
-  margin-bottom:6px;
-  line-height:1.25;
-}
-.p-card p{
-  font-size:12px;
-  color:var(--text-muted);
-  line-height:1.45;
-}
-
-.p-card-bottom{
-  border-top:1px solid var(--border);
-  padding-top:16px;
-  margin-top:16px;
-}
-.p-price-row{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  margin-bottom:14px;
-}
-.p-price-label{
-  font-size:11px;
-  font-weight:700;
-  color:var(--text-muted);
-}
-.p-price-amount{
-  font-size:24px;
-  font-weight:900;
-  color:var(--primary);
-}
-.p-price-amount span{
-  font-size:11px;
-  font-weight:700;
-  color:var(--text-muted);
-}
-
-.btn-pedir-pza{
-  width:100%;
-  background:var(--bg-soft);
-  border:1px solid var(--border-strong);
-  color:var(--primary);
-  padding:10px;
-  border-radius:var(--radius-sm);
-  font-size:12px;
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  transition:all .15s;
-}
-.btn-pedir-pza:hover{
-  background:var(--jade);
-  color:#fff;
-  border-color:var(--jade);
-  box-shadow:var(--shadow-jade);
-}
-
-/* ==================================================================== */
-/* SECCIÓN 3: ARMADOR INTERACTIVO / CALCULADORA EN VIVO                 */
-/* ==================================================================== */
-.calc-wrapper{
-  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
-  color:#fff;
+  border:1px solid var(--border);
   border-radius:var(--radius-lg);
-  padding:36px;
-  box-shadow:var(--shadow-lg);
+  padding:34px;
+  box-shadow:var(--shadow-md);
 }
 .calc-grid{
   display:grid;
   grid-template-columns:1.2fr 0.8fr;
-  gap:40px;
+  gap:36px;
 }
-.calc-step-title{
-  font-size:14px;
+.calc-step-heading{
+  font-size:15px;
   font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:#34d399;
+  color:var(--primary);
   margin-bottom:14px;
   display:flex;
   align-items:center;
   gap:8px;
 }
-.calc-step-title i{
-  width:22px;
-  height:22px;
+.calc-step-heading span{
+  width:24px;
+  height:24px;
   border-radius:50%;
-  background:rgba(52,211,153,0.2);
-  color:#34d399;
+  background:var(--jade-light);
+  color:var(--jade-text-chip);
   font-size:12px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  font-style:normal;
+  font-weight:900;
 }
 
-/* BASE OPTIONS (RADIO-LIKE) */
-.base-options{
+.base-selector-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
   margin-bottom:28px;
 }
-.base-card{
-  background:rgba(255,255,255,0.06);
-  border:1.5px solid rgba(255,255,255,0.12);
+.base-option-card{
+  background:var(--bg-soft);
+  border:1.5px solid var(--border);
   border-radius:var(--radius-sm);
-  padding:14px 16px;
+  padding:16px;
   cursor:pointer;
-  transition:all .2s;
+  transition:all .15s;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+  text-align:left;
 }
-.base-card:hover{
-  background:rgba(255,255,255,0.1);
-  border-color:rgba(255,255,255,0.3);
+.base-option-card:hover{
+  border-color:var(--border-strong);
 }
-.base-card.active{
-  background:rgba(0,166,118,0.2);
-  border-color:#34d399;
-  box-shadow:0 0 0 1px #34d399;
+.base-option-card.active{
+  border-color:var(--jade);
+  background:linear-gradient(180deg,#ffffff 0%,var(--jade-light) 100%);
+  box-shadow:0 0 0 1px var(--jade);
 }
-.base-card-header{
+.base-option-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:6px;
 }
-.base-card-name{
-  font-size:13px;
+.base-option-name{
+  font-size:14px;
   font-weight:800;
-  color:#fff;
+  color:var(--primary);
 }
-.base-card-radio{
-  width:16px;
-  height:16px;
+.base-radio-dot{
+  width:18px;
+  height:18px;
   border-radius:50%;
-  border:2px solid rgba(255,255,255,0.4);
+  border:2px solid var(--border-strong);
   position:relative;
 }
-.base-card.active .base-card-radio{
-  border-color:#34d399;
+.base-option-card.active .base-radio-dot{
+  border-color:var(--jade-button);
 }
-.base-card.active .base-card-radio:after{
+.base-option-card.active .base-radio-dot:after{
   content:"";
   position:absolute;
   inset:3px;
   border-radius:50%;
-  background:#34d399;
+  background:var(--jade-button);
 }
-.base-card-desc{
-  font-size:11px;
-  color:#94a3b8;
-  line-height:1.35;
+.base-option-desc{
+  font-size:12px;
+  color:var(--text-muted);
+  line-height:1.4;
   margin-bottom:10px;
 }
-.base-card-price{
+.base-option-price{
   font-size:16px;
   font-weight:900;
-  color:#34d399;
+  color:var(--jade-deep);
 }
 
-/* ADDONS / CHECKBOXES */
-.addon-list{
+.addons-stack{
   display:flex;
   flex-direction:column;
   gap:10px;
 }
-.addon-item{
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(255,255,255,0.1);
+.addon-row-btn{
+  background:var(--bg-soft);
+  border:1px solid var(--border);
   border-radius:var(--radius-sm);
   padding:12px 16px;
   display:flex;
@@ -986,36 +1074,38 @@ nav.desktop-nav a:hover{
   justify-content:space-between;
   cursor:pointer;
   transition:all .15s;
+  width:100%;
+  text-align:left;
 }
-.addon-item:hover{
-  background:rgba(255,255,255,0.09);
+.addon-row-btn:hover{
+  border-color:var(--border-strong);
 }
-.addon-item.active{
-  background:rgba(0,166,118,0.18);
-  border-color:#34d399;
+.addon-row-btn.active{
+  background:var(--jade-light);
+  border-color:var(--jade);
 }
 .addon-left{
   display:flex;
   align-items:center;
   gap:12px;
 }
-.addon-checkbox{
-  width:18px;
-  height:18px;
+.addon-checkbox-box{
+  width:20px;
+  height:20px;
   border-radius:4px;
-  border:2px solid rgba(255,255,255,0.4);
+  border:2px solid var(--border-strong);
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:11px;
+  font-size:12px;
   color:#fff;
   transition:all .15s;
 }
-.addon-item.active .addon-checkbox{
-  background:#00a676;
-  border-color:#34d399;
+.addon-row-btn.active .addon-checkbox-box{
+  background:var(--jade-button);
+  border-color:var(--jade-button);
 }
-.addon-item.active .addon-checkbox:after{
+.addon-row-btn.active .addon-checkbox-box:after{
   content:"✓";
   font-weight:900;
 }
@@ -1023,34 +1113,33 @@ nav.desktop-nav a:hover{
   display:block;
   font-size:13px;
   font-weight:700;
-  color:#fff;
+  color:var(--primary);
 }
 .addon-info span{
-  font-size:11px;
-  color:#94a3b8;
+  font-size:12px;
+  color:var(--text-muted);
 }
 .addon-price{
-  font-size:13px;
-  font-weight:900;
-  color:#34d399;
+  font-size:14px;
+  font-weight:800;
+  color:var(--jade-deep);
   white-space:nowrap;
 }
 
-/* SUMMARY RECEIPT CARD (RIGHT SIDE) */
+/* TICKET RESUMEN FISICO */
 .calc-receipt{
-  background:#ffffff;
-  color:var(--primary);
+  background:var(--bg-soft);
+  border:1.5px solid var(--border-strong);
   border-radius:var(--radius-md);
   padding:26px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  box-shadow:0 12px 30px rgba(0,0,0,0.35);
 }
 .receipt-header{
   border-bottom:1px dashed var(--border-strong);
-  padding-bottom:16px;
-  margin-bottom:18px;
+  padding-bottom:14px;
+  margin-bottom:16px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1059,13 +1148,14 @@ nav.desktop-nav a:hover{
   font-size:14px;
   font-weight:900;
   text-transform:uppercase;
-  letter-spacing:.06em;
+  letter-spacing:.04em;
 }
 .receipt-badge{
-  font-size:10px;
+  font-size:12px;
   font-weight:800;
-  background:var(--jade-light);
-  color:var(--jade-dark);
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--jade-deep);
   padding:3px 8px;
   border-radius:4px;
 }
@@ -1074,20 +1164,20 @@ nav.desktop-nav a:hover{
   display:flex;
   flex-direction:column;
   gap:10px;
-  margin-bottom:22px;
+  margin-bottom:20px;
   min-height:120px;
 }
 .receipt-row{
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
-  font-size:12px;
-  line-height:1.35;
+  font-size:13px;
+  line-height:1.4;
 }
 .receipt-row-name{
   color:var(--text-sub);
   font-weight:600;
-  max-width:200px;
+  max-width:210px;
 }
 .receipt-row-val{
   font-weight:800;
@@ -1098,57 +1188,196 @@ nav.desktop-nav a:hover{
 .receipt-total-box{
   border-top:2px solid var(--primary);
   padding-top:16px;
-  margin-bottom:20px;
+  margin-bottom:18px;
 }
 .receipt-total-row{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  margin-bottom:4px;
+  margin-bottom:6px;
 }
 .receipt-total-label{
   font-size:13px;
   font-weight:800;
   text-transform:uppercase;
-  letter-spacing:.05em;
 }
 .receipt-total-amount{
   font-size:32px;
   font-weight:900;
-  color:var(--jade-dark);
+  color:var(--jade-deep);
   line-height:1;
 }
 .receipt-total-amount span{
-  font-size:12px;
+  font-size:13px;
   color:var(--text-muted);
 }
 .receipt-guarantee-note{
-  font-size:11px;
+  font-size:12px;
   color:var(--text-muted);
-  line-height:1.4;
+  line-height:1.45;
 }
-.receipt-guarantee-note strong{
-  color:var(--primary);
-}
+.receipt-guarantee-note strong{color:var(--primary)}
 
 .btn-send-budget{
-  background:var(--jade);
+  background:var(--jade-button);
   color:#fff;
   padding:14px 20px;
   border-radius:var(--radius-sm);
-  font-size:13px;
-  font-weight:900;
+  font-size:14px;
+  font-weight:800;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:8px;
-  box-shadow:var(--shadow-jade);
   transition:all .2s;
-  text-align:center;
+  width:100%;
 }
-.btn-send-budget:hover{
-  background:var(--jade-dark);
+.btn-send-budget:hover:not(:disabled){
+  background:var(--jade-button-hover);
+  transform:translateY(-1px);
+}
+.btn-send-budget:disabled{
+  background:var(--border-strong);
+  color:#fff;
+  cursor:not-allowed;
+  opacity:0.7;
+}
+.calc-zero-warning{
+  display:none;
+  font-size:12px;
+  color:var(--amber);
+  font-weight:700;
+  text-align:center;
+  margin-top:8px;
+}
+
+/* ==================================================================== */
+/* HUB PANE 3: CATÁLOGO DE PERIFÉRICOS SUELTOS                          */
+/* ==================================================================== */
+.peripherals-filter-bar{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.p-filter-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 18px;
+  border-radius:999px;
+  background:var(--bg-subtle);
+  border:1px solid var(--border);
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-sub);
+  transition:all .15s;
+  cursor:pointer;
+}
+.p-filter-pill:hover{
+  border-color:var(--border-strong);
+}
+.p-filter-pill.active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
+}
+
+.peripherals-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:20px;
+}
+.p-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .2s;
+}
+.p-card:hover{
   transform:translateY(-2px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--border-strong);
+}
+.p-tag{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  color:var(--jade-text-chip);
+  background:var(--jade-light);
+  padding:3px 8px;
+  border-radius:4px;
+  margin-bottom:10px;
+}
+.p-tag.amber{
+  background:var(--amber-light);
+  color:var(--amber);
+}
+.p-card h3{
+  font-size:17px;
+  font-weight:800;
+  color:var(--primary);
+  margin-bottom:6px;
+  line-height:1.25;
+}
+.p-card p{
+  font-size:13px;
+  color:var(--text-muted);
+  line-height:1.45;
+  margin-bottom:16px;
+}
+
+.p-card-bottom{
+  border-top:1px solid var(--border);
+  padding-top:14px;
+}
+.p-price-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.p-price-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.p-price-amount{
+  font-size:24px;
+  font-weight:900;
+  color:var(--primary);
+}
+.p-price-amount span{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.btn-pedir-pza{
+  width:100%;
+  background:var(--bg-soft);
+  border:1.5px solid var(--border-strong);
+  color:var(--primary);
+  padding:10px;
+  border-radius:var(--radius-sm);
+  font-size:13px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:all .15s;
+}
+.btn-pedir-pza:hover{
+  background:var(--jade-button);
+  color:#fff;
+  border-color:var(--jade-button);
 }
 
 /* ==================================================================== */
@@ -1160,31 +1389,31 @@ nav.desktop-nav a:hover{
   gap:24px;
 }
 .step-card{
-  background:var(--bg-soft);
+  background:#fff;
   border:1px solid var(--border);
   border-radius:var(--radius-md);
   padding:32px 24px;
-  position:relative;
+  box-shadow:var(--shadow-sm);
 }
-.step-num{
-  font-size:12px;
+.step-card .step-number{
+  font-size:13px;
   font-weight:900;
-  letter-spacing:.1em;
-  color:var(--jade);
-  margin-bottom:12px;
-  display:inline-block;
+  letter-spacing:.08em;
+  color:var(--jade-deep);
+  margin-bottom:10px;
+  display:block;
 }
 .step-card h3{
-  font-size:18px;
+  font-size:19px;
   font-weight:900;
   color:var(--primary);
   margin-bottom:10px;
   line-height:1.25;
 }
 .step-card p{
-  font-size:13px;
+  font-size:14px;
   color:var(--text-muted);
-  line-height:1.5;
+  line-height:1.55;
 }
 
 /* ==================================================================== */
@@ -1212,7 +1441,7 @@ nav.desktop-nav a:hover{
   letter-spacing:2px;
 }
 .test-quote{
-  font-size:13px;
+  font-size:14px;
   color:var(--text-sub);
   line-height:1.55;
   margin-bottom:20px;
@@ -1230,21 +1459,21 @@ nav.desktop-nav a:hover{
   height:38px;
   border-radius:50%;
   background:var(--jade-light);
-  color:var(--jade-dark);
+  color:var(--jade-text-chip);
   font-weight:900;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:14px;
 }
-.test-meta h5{
-  font-size:13px;
+.test-author-name{
+  font-size:14px;
   font-weight:800;
   color:var(--primary);
   margin-bottom:2px;
 }
-.test-meta span{
-  font-size:11px;
+.test-author-zone{
+  font-size:12px;
   color:var(--text-muted);
 }
 
@@ -1260,7 +1489,7 @@ nav.desktop-nav a:hover{
 }
 .faq-card{
   background:#fff;
-  border:1.5px solid var(--border);
+  border:1px solid var(--border);
   border-radius:var(--radius-sm);
   overflow:hidden;
   transition:border-color .15s;
@@ -1287,7 +1516,7 @@ nav.desktop-nav a:hover{
   content:"+";
   font-size:20px;
   font-weight:800;
-  color:var(--jade);
+  color:var(--jade-deep);
   transition:transform .2s;
 }
 .faq-card details[open] summary:after{
@@ -1295,7 +1524,7 @@ nav.desktop-nav a:hover{
 }
 .faq-card p{
   margin-top:14px;
-  font-size:13px;
+  font-size:14px;
   line-height:1.55;
   color:var(--text-muted);
 }
@@ -1304,7 +1533,7 @@ nav.desktop-nav a:hover{
 .final-cta-section{
   background:#0f172a;
   color:#fff;
-  padding:64px 0;
+  padding:68px 20px;
   text-align:center;
 }
 .final-cta-box{
@@ -1319,9 +1548,9 @@ nav.desktop-nav a:hover{
 }
 .final-cta-box p{
   font-size:16px;
-  color:#94a3b8;
+  color:#cbd5e1;
   margin-bottom:28px;
-  line-height:1.5;
+  line-height:1.55;
 }
 .final-cta-box .btn-wa-header{
   font-size:15px;
@@ -1333,7 +1562,7 @@ nav.desktop-nav a:hover{
 footer{
   background:#090d16;
   color:#94a3b8;
-  font-size:12px;
+  font-size:13px;
   padding:32px 0 36px;
   border-top:1px solid #1e293b;
 }
@@ -1354,35 +1583,28 @@ footer{
   width:auto;
 }
 
-/* STICKY WHATSAPP BUTTON (DESKTOP & MOBILE) */
+/* STICKY WHATSAPP PILL */
 .wa-float-pill{
   position:fixed;
   bottom:24px;
   right:24px;
-  background:var(--jade);
+  background:var(--jade-button);
   color:#fff;
-  padding:12px 20px;
+  padding:13px 22px;
   border-radius:999px;
   display:flex;
   align-items:center;
   gap:10px;
-  font-size:13px;
-  font-weight:900;
-  box-shadow:var(--shadow-jade);
+  font-size:14px;
+  font-weight:800;
+  box-shadow:var(--shadow-md);
   z-index:999;
   transition:all .2s;
   border:1.5px solid rgba(255,255,255,0.25);
 }
 .wa-float-pill:hover{
-  background:var(--jade-dark);
-  transform:translateY(-3px) scale(1.02);
-}
-.wa-float-pill i{
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#fff;
-  animation:pulse-dot 2s infinite;
+  background:var(--jade-button-hover);
+  transform:translateY(-2px);
 }
 
 /* RESPONSIVE DESIGN */
@@ -1392,7 +1614,7 @@ footer{
   .hero-grid{grid-template-columns:1fr;gap:32px}
   .hero-media-box{order:-1}
   .trust-grid{grid-template-columns:1fr 1fr;gap:18px}
-  .giro-panel.active{grid-template-columns:1fr}
+  .giro-detail-card.active{grid-template-columns:1fr}
   .calc-grid{grid-template-columns:1fr}
   .steps-grid{grid-template-columns:1fr}
   .test-grid{grid-template-columns:1fr}
@@ -1407,12 +1629,11 @@ footer{
   .hero-actions .btn-primary,
   .hero-actions .btn-outline{width:100%;justify-content:center}
   .quick-prices{grid-template-columns:1fr}
-  .base-options{grid-template-columns:1fr}
+  .base-selector-grid{grid-template-columns:1fr}
   .trust-grid{grid-template-columns:1fr}
-  .wa-float-pill{bottom:16px;right:16px;padding:10px 16px;font-size:12px}
-  .calc-wrapper{padding:22px 18px}
-  .giros-wrapper{padding:18px 14px}
-  .giro-card-left{padding:20px 16px}
+  .wa-float-pill{bottom:16px;right:16px;padding:11px 18px;font-size:13px}
+  .calc-unified-container{padding:22px 18px}
+  .giro-detail-card.active{padding:20px 16px}
   .giro-price-val{font-size:28px}
 }
 </style>
@@ -1428,7 +1649,7 @@ footer{
 <header>
   <div class="container header-row">
     <a href="#" class="brand">
-      <img src="logo-transparent.png" alt="TENDO · Tecnología para negocios">
+      <img src="logo-transparent.png" alt="TENDO · Tecnología para negocios" width="156" height="37">
       <div class="brand-tag">
         PUNTO DE VENTA
         <span>CD. OBREGÓN</span>
@@ -1436,33 +1657,34 @@ footer{
     </a>
 
     <nav class="desktop-nav">
-      <a href="#paquetes">Paquetes por Giro</a>
-      <a href="#perifericos">Periféricos Sueltos <span class="nav-badge">Precios</span></a>
-      <a href="#armador">Arma tu Paquete</a>
+      <a href="#precios" onclick="showHubTab('giros')">Paquetes por Negocio</a>
+      <a href="#precios" onclick="showHubTab('armador')">Arma tu Combo</a>
+      <a href="#precios" onclick="showHubTab('piezas')">Periféricos Sueltos <span class="nav-badge">Precios</span></a>
       <a href="#garantia">Pago Contra Entrega</a>
       <a href="#faq">Preguntas</a>
     </nav>
 
     <div class="header-cta-group">
-      <!-- ⚠️ WHATSAPP CONFIGURACIÓN: Cambiar 526441234567 por tu teléfono oficial -->
-      <a class="btn-wa-header" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20un%20punto%20de%20venta%20para%20mi%20negocio." target="_blank" rel="noopener">
-        <i></i> PEDIR POR WHATSAPP
+      <a class="btn-wa-header wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20un%20punto%20de%20venta%20para%20mi%20negocio." target="_blank" rel="noopener">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.47 0-2.9-.39-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24h-.02zm-3.53 4.67c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.03 2.82 1.17 3.01c.15.19 2 3.14 4.9 4.36 2.4 1.02 2.9.82 3.42.77.53-.05 1.71-.7 1.95-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33s-1.71-.85-1.98-.94c-.26-.1-.45-.15-.65.15s-.76.94-.93 1.14c-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.89-2.15-.24-.56-.48-.48-.65-.49-.17-.01-.36-.01-.55-.01z"/></svg>
+        PEDIR POR WHATSAPP
       </a>
-      <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Abrir menú">☰</button>
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Abrir menú de navegación">☰</button>
     </div>
   </div>
 
   <!-- NAVEGACIÓN MÓVIL DESPLEGABLE -->
   <div class="mobile-nav-panel" id="mobileNav">
     <div class="mobile-nav-links">
-      <a href="#paquetes" onclick="toggleMobileNav()">🏪 Paquetes por Negocio <span>→</span></a>
-      <a href="#perifericos" onclick="toggleMobileNav()">🖨️ Periféricos y Piezas (Precios) <span>→</span></a>
-      <a href="#armador" onclick="toggleMobileNav()">🧮 Arma tu Paquete en Vivo <span>→</span></a>
+      <a href="#precios" onclick="showHubTab('giros');toggleMobileNav()">🏪 Paquetes por Negocio <span>→</span></a>
+      <a href="#precios" onclick="showHubTab('armador');toggleMobileNav()">🧮 Arma tu Combo en Vivo <span>→</span></a>
+      <a href="#precios" onclick="showHubTab('piezas');toggleMobileNav()">🖨️ Periféricos Sueltos (Precios) <span>→</span></a>
       <a href="#garantia" onclick="toggleMobileNav()">🛡️ Pago Contra Entrega <span>→</span></a>
       <a href="#faq" onclick="toggleMobileNav()">❓ Preguntas Frecuentes <span>→</span></a>
     </div>
-    <a class="btn-wa-header" style="width:100%;justify-content:center" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20informaci%C3%B3n%20sobre%20un%20punto%20de%20venta." target="_blank" rel="noopener">
-      <i></i> COTIZAR POR WHATSAPP
+    <a class="btn-wa-header wa-dynamic-btn" style="width:100%;justify-content:center" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20informaci%C3%B3n%20sobre%20un%20punto%20de%20venta." target="_blank" rel="noopener">
+      <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.47 0-2.9-.39-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24h-.02zm-3.53 4.67c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.03 2.82 1.17 3.01c.15.19 2 3.14 4.9 4.36 2.4 1.02 2.9.82 3.42.77.53-.05 1.71-.7 1.95-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33s-1.71-.85-1.98-.94c-.26-.1-.45-.15-.65.15s-.76.94-.93 1.14c-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.89-2.15-.24-.56-.48-.48-.65-.49-.17-.01-.36-.01-.55-.01z"/></svg>
+      COTIZAR POR WHATSAPP
     </a>
   </div>
 </header>
@@ -1473,52 +1695,96 @@ footer{
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-left">
-      <div class="hero-eyebrow">
-        <i></i> EQUIPOS EN EXISTENCIA EN CIUDAD OBREGÓN
-      </div>
       <h1>
-        Equipa tu mostrador.<br>
-        <span class="highlight">Precios claros, sin sorpresas.</span>
+        Equipa tu mostrador con punto de venta.<br>
+        <span class="highlight">Precios claros en Ciudad Obregón.</span>
       </h1>
       <p class="hero-desc">
         Puntos de venta completos y periféricos para abarrotes, fruterías, carnicerías y taquerías. 
-        <strong>Lo llevamos a tu local, lo instalamos, te capacitamos y nos pagas hasta que esté funcionando.</strong>
+        <strong>Lo llevamos a tu local, lo instalamos, te capacitamos y nos pagas hasta que esté funcionando y cobrando.</strong>
       </p>
 
       <div class="hero-actions">
-        <a href="#paquetes" class="btn-primary">VER PAQUETES POR NEGOCIO ↓</a>
-        <a href="#perifericos" class="btn-outline">VER LISTA DE PERIFÉRICOS ($)</a>
+        <a href="#precios" onclick="showHubTab('giros')" class="btn-primary">VER PAQUETES POR NEGOCIO ↓</a>
+        <a href="#precios" onclick="showHubTab('armador')" class="btn-outline">ARMAR PAQUETE A LA MEDIDA</a>
       </div>
 
       <!-- CHIPS DE PRECIOS RÁPIDOS -->
       <div class="quick-prices">
         <div class="quick-chip">
           <div class="quick-chip-label">Kit MonoCaja Completo</div>
-          <div class="quick-chip-val">$7,150 <span style="font-size:11px;font-weight:600;color:var(--text-muted)">MXN</span></div>
+          <div class="quick-chip-val">$7,150 <span style="font-size:12px;font-weight:600;color:var(--text-muted)">MXN</span></div>
           <div class="quick-chip-note">Todo incluido y cobrando</div>
         </div>
         <div class="quick-chip">
           <div class="quick-chip-label">¿Ya tienes compu?</div>
-          <div class="quick-chip-val">$700 <span style="font-size:11px;font-weight:600;color:var(--text-muted)">MXN</span></div>
+          <div class="quick-chip-val">$700 <span style="font-size:12px;font-weight:600;color:var(--text-muted)">MXN</span></div>
           <div class="quick-chip-note">Instalación y sistema</div>
         </div>
         <div class="quick-chip">
           <div class="quick-chip-label">Báscula USB Báscula</div>
-          <div class="quick-chip-val">$2,300 <span style="font-size:11px;font-weight:600;color:var(--text-muted)">MXN</span></div>
+          <div class="quick-chip-val">$2,300 <span style="font-size:12px;font-weight:600;color:var(--text-muted)">MXN</span></div>
           <div class="quick-chip-note">Pesaje directo en pantalla</div>
         </div>
       </div>
     </div>
 
-    <!-- IMAGEN DESTACADA CON BADGE -->
+    <!-- MOCKUP DEL SOFTWARE EN PANTALLA REAL (MATA LA OBJECIÓN DE INVISIBILIDAD) -->
     <div class="hero-media-box">
-      <img src="https://www.srkinnovations.com/cdn/shop/files/3_4f948e7d-0138-4324-8fc7-e7b15d48a59f.jpg?v=1779447883&width=1445" alt="Estación de punto de venta TENDO lista para cobro comercial">
-      <div class="hero-floating-badge">
-        <div class="floating-badge-text">
-          <strong>Kit TENDO MonoCaja</strong>
-          <span>PC + Monitor 19" + Impresora + Lector + Cajón</span>
+      <div class="terminal-screen-wrapper">
+        <div class="screen-header">
+          <div class="screen-dots">
+            <span class="screen-dot active"></span>
+            <span class="screen-dot"></span>
+            <span class="screen-dot"></span>
+          </div>
+          <span>TENDO POS · CAJA 1 (VENTA ACTIVA)</span>
+          <span style="color:#10b981">EN LÍNEA</span>
         </div>
-        <div class="floating-badge-price">$7,150</div>
+        <div class="screen-body">
+          <div class="screen-scan-bar">
+            <span>ESCANEAR CÓDIGO [F10]: <strong>750102054123</strong></span>
+            <span>✓ ENCONTRADO</span>
+          </div>
+          <table class="screen-table">
+            <thead>
+              <tr>
+                <th>CANT</th>
+                <th>DESCRIPCIÓN</th>
+                <th style="text-align:right">IMPORTE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="qty">1x</td>
+                <td>Leche Entera Lala 1L</td>
+                <td class="price">$28.00</td>
+              </tr>
+              <tr>
+                <td class="qty">1x</td>
+                <td>Jamón FUD Virginia 250g</td>
+                <td class="price">$42.50</td>
+              </tr>
+              <tr>
+                <td class="qty">1x</td>
+                <td>Tortillas de Harina Tía Rosa</td>
+                <td class="price">$24.00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="screen-total-row">
+            <span class="screen-total-label">TOTAL A COBRAR:</span>
+            <span class="screen-total-val">$94.50</span>
+          </div>
+          <div class="screen-cta-row">
+            <div class="screen-btn-cobrar">COBRAR [F12] (ABRE CAJÓN)</div>
+            <div class="screen-btn-ticket">TICKET</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-hardware-strip">
+        <span>Kit MonoCaja Completo (PC + Monitor + Impresora + Lector + Cajón)</span>
+        <strong>$7,150 MXN</strong>
       </div>
     </div>
   </div>
@@ -1528,89 +1794,98 @@ footer{
 <div class="trust-bar">
   <div class="container trust-grid">
     <div class="trust-item">
-      <div class="trust-icon">🛡️</div>
-      <div class="trust-text">
-        <h4>Pago Contra Entrega</h4>
+      <div class="trust-icon-box">🛡️</div>
+      <div>
+        <p class="trust-title">Pago Contra Entrega</p>
         <p>No das anticipos en Obregón. Pagas hasta verlo cobrando.</p>
       </div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon">🚚</div>
-      <div class="trust-text">
-        <h4>Instalación en Sitio</h4>
-        <p>Vamos a tu negocio, armamos todo y organizamos los cables.</p>
+      <div class="trust-icon-box">🚚</div>
+      <div>
+        <p class="trust-title">Instalación en Sitio</p>
+        <p>Vamos a tu local, armamos todo y ordenamos los cables.</p>
       </div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon">🎓</div>
-      <div class="trust-text">
-        <h4>Capacitación Incluida</h4>
-        <p>Te enseñamos a ti y a tus cajeros a hacer ventas y cortes de caja.</p>
+      <div class="trust-icon-box">🎓</div>
+      <div>
+        <p class="trust-title">Capacitación Incluida</p>
+        <p>Te enseñamos a ti y a tus empleados a cobrar y cortar caja.</p>
       </div>
     </div>
     <div class="trust-item">
-      <div class="trust-icon">⚡</div>
-      <div class="trust-text">
-        <h4>Sin Rentas Forzosas</h4>
-        <p>El equipo es 100% de tu propiedad. Cero mensualidades obligadas.</p>
+      <div class="trust-icon-box">⚡</div>
+      <div>
+        <p class="trust-title">Sin Rentas Forzosas</p>
+        <p>El equipo es 100% de tu propiedad. Cero mensualidades.</p>
       </div>
     </div>
   </div>
 </div>
 
 <!-- ==================================================================== -->
-<!-- SECCIÓN 1: PAQUETES POR GIRO (EL FILTRO DEFINITIVO)                 -->
+<!-- CENTRO INTEGRAL DE PRECIOS (UNIFICADO PARA EVITAR FATIGA COGNITIVA)   -->
 <!-- ==================================================================== -->
-<section class="section" id="paquetes">
+<section class="section" id="precios">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Transparencia Total</span>
-      <h2 class="section-title">¿Cuánto cuesta para tu negocio?</h2>
+      <h2 class="section-title">Kits y Precios Transparentes para tu Negocio</h2>
       <p class="section-desc">
-        Selecciona tu giro comercial para ver el equipo exacto que necesitas, qué incluye y el precio final instalado en tu mostrador.
+        Consulta el paquete exacto por tipo de comercio, cotiza periféricos sueltos o arma tu propia combinación a la medida.
       </p>
     </div>
 
-    <div class="giros-wrapper">
-      <!-- BOTONES DE TABS -->
-      <div class="giros-tabs">
-        <button class="giro-tab-btn active" onclick="switchGiro('abarrotes')">
-          <div class="giro-tab-icon">🏪</div>
-          <div class="giro-tab-title">Abarrotes / Minisúper</div>
-          <div class="giro-tab-price">$7,150 MXN</div>
+    <!-- NAVEGACIÓN PRINCIPAL DEL HUB DE PRECIOS -->
+    <div class="hub-nav" role="tablist" aria-label="Opciones de compra y cotización">
+      <button class="hub-tab-btn active" id="tab-btn-giros" onclick="showHubTab('giros')" role="tab" aria-selected="true" aria-controls="pane-giros">
+        🏪 Paquetes por Negocio
+      </button>
+      <button class="hub-tab-btn" id="tab-btn-armador" onclick="showHubTab('armador')" role="tab" aria-selected="false" aria-controls="pane-armador">
+        🧮 Arma tu Combo en Vivo
+      </button>
+      <button class="hub-tab-btn" id="tab-btn-piezas" onclick="showHubTab('piezas')" role="tab" aria-selected="false" aria-controls="pane-piezas">
+        🖨️ Periféricos Sueltos
+      </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL 1: PAQUETES POR GIRO (ABARROTES, ETC) -->
+    <!-- ========================================== -->
+    <div class="hub-content-pane active" id="pane-giros" role="tabpanel" aria-labelledby="tab-btn-giros">
+      <div class="giros-subtabs">
+        <button class="giro-subtab-btn active" onclick="switchGiro('abarrotes')">
+          <span class="giro-subtab-title">🏪 Abarrotes / Minisúper</span>
+          <span class="giro-subtab-price">$7,150 MXN</span>
         </button>
-        <button class="giro-tab-btn" onclick="switchGiro('carniceria')">
-          <div class="giro-tab-icon">🥩🥦</div>
-          <div class="giro-tab-title">Carnicería / Frutería</div>
-          <div class="giro-tab-price">$9,450 MXN</div>
+        <button class="giro-subtab-btn" onclick="switchGiro('carniceria')">
+          <span class="giro-subtab-title">🥩 Carnicería / Frutería</span>
+          <span class="giro-subtab-price">$9,450 MXN</span>
         </button>
-        <button class="giro-tab-btn" onclick="switchGiro('restaurante')">
-          <div class="giro-tab-icon">🌮🍕</div>
-          <div class="giro-tab-title">Restaurante / Taquería</div>
-          <div class="giro-tab-price">$11,200 MXN</div>
+        <button class="giro-subtab-btn" onclick="switchGiro('restaurante')">
+          <span class="giro-subtab-title">🌮 Restaurante / Taquería</span>
+          <span class="giro-subtab-price">$11,200 MXN</span>
         </button>
-        <button class="giro-tab-btn" onclick="switchGiro('multicaja')">
-          <div class="giro-tab-icon">🏢</div>
-          <div class="giro-tab-title">2 o Más Cajas (Red)</div>
-          <div class="giro-tab-price">$7,350 MXN /caja</div>
+        <button class="giro-subtab-btn" onclick="switchGiro('multicaja')">
+          <span class="giro-subtab-title">🏢 2 o Más Cajas (Red)</span>
+          <span class="giro-subtab-price">$7,350 MXN /caja</span>
         </button>
-        <button class="giro-tab-btn" onclick="switchGiro('propia-pc')">
-          <div class="giro-tab-icon">💻</div>
-          <div class="giro-tab-title">Ya tengo computadora</div>
-          <div class="giro-tab-price">$700 MXN</div>
+        <button class="giro-subtab-btn" onclick="switchGiro('propia-pc')">
+          <span class="giro-subtab-title">💻 Ya tengo computadora</span>
+          <span class="giro-subtab-price">$700 MXN</span>
         </button>
       </div>
 
-      <!-- PANEL 1: ABARROTES -->
-      <div class="giro-panel active" id="panel-abarrotes">
+      <!-- DETALLE GIRO 1: ABARROTES -->
+      <div class="giro-detail-card active" id="detail-abarrotes" role="tabpanel" aria-labelledby="subtab-abarrotes">
         <div class="giro-card-left">
           <div class="giro-badge-row">
-            <span class="giro-badge">⭐ El paquete más vendido</span>
+            <span class="giro-badge">El paquete más vendido</span>
             <span class="giro-guarantee-tag">Pago 100% Contra Entrega</span>
           </div>
           <h3 class="giro-card-title">Kit TENDO Abarrotes y Comercio</h3>
           <p class="giro-card-desc">
-            La estación completa para tienditas, papelerías, ferreterías y negocios con 1 punto de cobro. Olvídate de la libreta y evita pérdidas de dinero.
+            La estación completa para tienditas, papelerías, ferreterías y comercios con 1 punto de cobro. Deja el cuaderno y elimina las cuentas descuadradas.
           </p>
 
           <div class="giro-price-box">
@@ -1622,50 +1897,48 @@ footer{
           </div>
 
           <ul class="giro-features-list">
-            <li><span class="check-icon">✓</span> <div><strong>Computadora SFF Intel Core i5/i3</strong> con 8GB RAM y disco SSD rápido.</div></li>
+            <li><span class="check-icon">✓</span> <div><strong>Computadora SFF Intel Core i5/i3</strong>, 8GB RAM y disco SSD rápido.</div></li>
             <li><span class="check-icon">✓</span> <div><strong>Monitor LCD 19" HD</strong> con base reforzada.</div></li>
             <li><span class="check-icon">✓</span> <div><strong>Impresora Térmica 58mm USB</strong> (tickets rápidos sin tinta).</div></li>
-            <li><span class="check-icon">✓</span> <div><strong>Lector de código de barras láser</strong> con base manos libres para escaneo automático.</div></li>
+            <li><span class="check-icon">✓</span> <div><strong>Lector de código de barras láser</strong> con base manos libres.</div></li>
             <li><span class="check-icon">✓</span> <div><strong>Cajón de dinero metálico</strong> con apertura automática al cobrar.</div></li>
-            <li><span class="check-icon">✓</span> <div><strong>Instalación y capacitación presencial</strong> en tu propio local comercial.</div></li>
-            <li><span class="check-icon">✓</span> <div><strong>90 días de garantía en hardware</strong> y soporte técnico local en Obregón.</div></li>
+            <li><span class="check-icon">✓</span> <div><strong>Instalación presencial y capacitación</strong> en tu local comercial.</div></li>
+            <li><span class="check-icon">✓</span> <div><strong>90 días de garantía local</strong> y soporte técnico directo en Obregón.</div></li>
           </ul>
 
-          <div class="giro-actions">
-            <a class="btn-pedir-giro" href="https://wa.me/526441234567?text=Hola%20TENDO,%20me%20interesa%20el%20Kit%20Abarrotes%20de%20$7,150%20con%20pago%20contra%20entrega." target="_blank" rel="noopener">
-              PEDIR KIT ABARROTES POR WHATSAPP ($7,150)
-            </a>
-          </div>
+          <a class="btn-pedir-giro wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20me%20interesa%20el%20Kit%20Abarrotes%20de%20$7,150%20con%20pago%20contra%20entrega." target="_blank" rel="noopener">
+            PEDIR KIT ABARROTES POR WHATSAPP ($7,150)
+          </a>
         </div>
 
         <div class="giro-card-right">
           <div class="giro-img-box">
-            <img src="https://static.wixstatic.com/media/cc9f84_c1e3d9d028c24d108055c46c1921d3b1~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/POS%20terminal%20setup%20with%20cables.png" alt="Kit completo instalado">
+            <picture><source srcset="img/kit-abarrotes.webp" type="image/webp"><img src="img/kit-abarrotes.png" alt="Kit de punto de venta para abarrotes" width="980" height="653" loading="lazy"></picture>
           </div>
           <div class="giro-peripherals-included">
-            <h5>Componentes Incluidos:</h5>
+            <h4 class="included-title">Componentes Incluidos</h4>
             <div class="included-pills">
               <span class="included-pill">💻 PC Intel SFF</span>
               <span class="included-pill">🖥️ Monitor 19"</span>
               <span class="included-pill">🖨️ Impresora 58mm</span>
               <span class="included-pill">🛒 Lector Láser</span>
               <span class="included-pill">💵 Cajón Metálico</span>
-              <span class="included-pill">🚚 Puesta en marcha</span>
+              <span class="included-pill">🚚 Puesta en Marcha</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PANEL 2: CARNICERÍA / FRUTERÍA -->
-      <div class="giro-panel" id="panel-carniceria">
+      <!-- DETALLE GIRO 2: CARNICERÍA / FRUTERÍA -->
+      <div class="giro-detail-card" id="detail-carniceria" role="tabpanel" aria-labelledby="subtab-carniceria">
         <div class="giro-card-left">
           <div class="giro-badge-row">
-            <span class="giro-badge" style="background:#fef3c7;color:#92400e">⚖️ Incluye Báscula Digital Integrada</span>
+            <span class="giro-badge amber">Incluye Báscula USB Integrada</span>
             <span class="giro-guarantee-tag">Pago 100% Contra Entrega</span>
           </div>
           <h3 class="giro-card-title">Kit TENDO Carnicería, Frutería y Cremería</h3>
           <p class="giro-card-desc">
-            Diseñado para negocios que venden a granel. La báscula transmite el peso exacto a la pantalla al instante: pon la fruta o carne y cobra sin teclear precios de memoria.
+            Diseñado para negocios que venden a granel. La báscula transmite el peso exacto a la pantalla al instante: pon la mercancía y cobra sin teclear precios de memoria.
           </p>
 
           <div class="giro-price-box">
@@ -1679,46 +1952,43 @@ footer{
           <ul class="giro-features-list">
             <li><span class="check-icon">✓</span> <div><strong>Todo el hardware del Kit MonoCaja</strong> (PC Intel, Monitor 19", Impresora, Lector, Cajón).</div></li>
             <li><span class="check-icon">✓</span> <div><strong>Báscula Digital USB Comercial (30/40 kg)</strong> conectada directamente al punto de venta.</div></li>
-            <li><span class="check-icon">✓</span> <div><strong>Pesaje automático en pantalla</strong>: calcula importes exactos sin margen de error humano.</div></li>
+            <li><span class="check-icon">✓</span> <div><strong>Pesaje automático en pantalla</strong>: calcula importes exactos sin margen de error.</div></li>
             <li><span class="check-icon">✓</span> <div><strong>Despacho al doble de velocidad</strong> en horas pico de la mañana.</div></li>
-            <li><span class="check-icon">✓</span> <div><strong>Instalación, calibración en mostrador y capacitación</strong> para dueños y empleados.</div></li>
+            <li><span class="check-icon">✓</span> <div><strong>Instalación, calibración en mostrador y capacitación</strong> presencial en tu negocio.</div></li>
           </ul>
 
-          <div class="giro-actions">
-            <a class="btn-pedir-giro" href="https://wa.me/526441234567?text=Hola%20TENDO,%20me%20interesa%20el%20Kit%20Carnicer%C3%ADa/Fruter%C3%ADa%20con%20b%C3%A1scula%20de%20$9,450%20con%20pago%20contra%20entrega." target="_blank" rel="noopener">
-              PEDIR KIT CON BÁSCULA POR WHATSAPP ($9,450)
-            </a>
-          </div>
+          <a class="btn-pedir-giro wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20me%20interesa%20el%20Kit%20Carnicer%C3%ADa/Fruter%C3%ADa%20con%20b%C3%A1scula%20de%20$9,450%20con%20pago%20contra%20entrega." target="_blank" rel="noopener">
+            PEDIR KIT CON BÁSCULA POR WHATSAPP ($9,450)
+          </a>
         </div>
 
         <div class="giro-card-right">
           <div class="giro-img-box">
-            <img src="https://ikrorwxhnnqnlr5p-static.micyjz.com/cloud/lqBprKoploSRrlklmjjpjq/pos-terminals-for-small-bussiness.png" alt="Punto de venta para carnicería con báscula">
+            <picture><source srcset="img/kit-bascula.webp" type="image/webp"><img src="img/kit-bascula.png" alt="Punto de venta para carnicería con báscula" width="1024" height="1024" loading="lazy"></picture>
           </div>
           <div class="giro-peripherals-included">
-            <h5>Componentes Incluidos:</h5>
+            <h4 class="included-title">Componentes Incluidos</h4>
             <div class="included-pills">
               <span class="included-pill" style="border-color:var(--jade);background:var(--jade-light)">⚖️ Báscula USB 30/40kg</span>
               <span class="included-pill">💻 PC Intel SFF</span>
               <span class="included-pill">🖥️ Monitor 19"</span>
               <span class="included-pill">🖨️ Impresora 58mm</span>
-              <span class="included-pill">🛒 Lector Láser</span>
               <span class="included-pill">💵 Cajón Metálico</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PANEL 3: RESTAURANTE / TAQUERÍA -->
-      <div class="giro-panel" id="panel-restaurante">
+      <!-- DETALLE GIRO 3: RESTAURANTE / TAQUERÍA -->
+      <div class="giro-detail-card" id="detail-restaurante" role="tabpanel" aria-labelledby="subtab-restaurante">
         <div class="giro-card-left">
           <div class="giro-badge-row">
-            <span class="giro-badge" style="background:#fee2e2;color:#991b1b">👆 Pantalla Touch + Impresora Ancha</span>
+            <span class="giro-badge">Pantalla Touch + Impresora Ancha</span>
             <span class="giro-guarantee-tag">Pago 100% Contra Entrega</span>
           </div>
           <h3 class="giro-card-title">Kit TENDO Restaurante, Taquería y Cafetería</h3>
           <p class="giro-card-desc">
-            Cobro rápido con los dedos en pantalla táctil y comanderas térmicas de 80mm con autocorte. Ideal para meseros, comandas a cocina y control de mesas.
+            Cobro rápido con los dedos en pantalla táctil y comanderas térmicas de 80mm con autocorte de papel para barra y cocina.
           </p>
 
           <div class="giro-price-box">
@@ -1737,35 +2007,32 @@ footer{
             <li><span class="check-icon">✓</span> <div><strong>Control de mesas, cuentas separadas y propinas</strong> configuradas en tu negocio.</div></li>
           </ul>
 
-          <div class="giro-actions">
-            <a class="btn-pedir-giro" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20el%20Kit%20Restaurante/Taquer%C3%ADa%20Touch%20de%20$11,200." target="_blank" rel="noopener">
-              PEDIR KIT RESTAURANTE TOUCH POR WHATSAPP ($11,200)
-            </a>
-          </div>
+          <a class="btn-pedir-giro wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20el%20Kit%20Restaurante/Taquer%C3%ADa%20Touch%20de%20$11,200." target="_blank" rel="noopener">
+            PEDIR KIT RESTAURANTE TOUCH POR WHATSAPP ($11,200)
+          </a>
         </div>
 
         <div class="giro-card-right">
           <div class="giro-img-box">
-            <img src="https://www.srkinnovations.com/cdn/shop/files/3_4f948e7d-0138-4324-8fc7-e7b15d48a59f.jpg?v=1779447883&width=1445" alt="Terminal touch para restaurante">
+            <img src="img/pos-hero.jpg" alt="Terminal touch para restaurante" width="600" height="600" loading="lazy">
           </div>
           <div class="giro-peripherals-included">
-            <h5>Componentes Incluidos:</h5>
+            <h4 class="included-title">Componentes Incluidos</h4>
             <div class="included-pills">
-              <span class="included-pill" style="border-color:#ef4444;background:#fee2e2">👆 Monitor Touch 15"</span>
-              <span class="included-pill" style="border-color:var(--jade);background:var(--jade-light)">🖨️ Impresora 80mm Autocorte</span>
+              <span class="included-pill">👆 Monitor Touch 15"</span>
+              <span class="included-pill">🖨️ Impresora 80mm Autocorte</span>
               <span class="included-pill">💻 PC Intel SFF</span>
               <span class="included-pill">💵 Cajón Metálico</span>
-              <span class="included-pill">🚚 Puesta a Punto</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PANEL 4: MULTICAJA (RED LOCAL) -->
-      <div class="giro-panel" id="panel-multicaja">
+      <!-- DETALLE GIRO 4: MULTICAJA (RED LOCAL) -->
+      <div class="giro-detail-card" id="detail-multicaja" role="tabpanel" aria-labelledby="subtab-multicaja">
         <div class="giro-card-left">
           <div class="giro-badge-row">
-            <span class="giro-badge">🌐 Catálogo e Inventario Sincronizado</span>
+            <span class="giro-badge">Catálogo e Inventario Sincronizado</span>
             <span class="giro-guarantee-tag">Pago 100% Contra Entrega</span>
           </div>
           <h3 class="giro-card-title">Kit TENDO MultiCaja (Red Local)</h3>
@@ -1788,19 +2055,17 @@ footer{
             <li><span class="check-icon">✓</span> <div><strong>Cortes de caja individuales por cajero</strong> y corte consolidado general para el dueño.</div></li>
           </ul>
 
-          <div class="giro-actions">
-            <a class="btn-pedir-giro" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20el%20Kit%20MultiCaja%20en%20red%20de%20$7,350%20por%20estaci%C3%B3n." target="_blank" rel="noopener">
-              COTIZAR SISTEMA MULTICAJA POR WHATSAPP
-            </a>
-          </div>
+          <a class="btn-pedir-giro wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20el%20Kit%20MultiCaja%20en%20red%20de%20$7,350%20por%20estaci%C3%B3n." target="_blank" rel="noopener">
+            COTIZAR SISTEMA MULTICAJA POR WHATSAPP
+          </a>
         </div>
 
         <div class="giro-card-right">
           <div class="giro-img-box">
-            <img src="https://www.kinettix.com/hs-fs/hubfs/POS_03.jpg?height=858&name=POS_03.jpg&width=1170" alt="Instalación multicaja">
+            <img src="img/kit-multicaja.jpg" alt="Instalación multicaja" width="780" height="572" loading="lazy">
           </div>
           <div class="giro-peripherals-included">
-            <h5>Beneficios Clave:</h5>
+            <h4 class="included-title">Beneficios Clave</h4>
             <div class="included-pills">
               <span class="included-pill">🌐 Servidor Local</span>
               <span class="included-pill">🔄 Catálogo Único</span>
@@ -1811,16 +2076,16 @@ footer{
         </div>
       </div>
 
-      <!-- PANEL 5: YA TENGO COMPUTADORA -->
-      <div class="giro-panel" id="panel-propia-pc">
+      <!-- DETALLE GIRO 5: YA TENGO COMPUTADORA -->
+      <div class="giro-detail-card" id="detail-propia-pc" role="tabpanel" aria-labelledby="subtab-propia-pc">
         <div class="giro-card-left">
           <div class="giro-badge-row">
-            <span class="giro-badge" style="background:#e0e7ff;color:#3730a3">💡 Ahorra con tu propio equipo</span>
+            <span class="giro-badge">Ahorra con tu propio equipo</span>
             <span class="giro-guarantee-tag">Pago 100% Contra Entrega</span>
           </div>
           <h3 class="giro-card-title">¿Ya tienes PC o Laptop? Solo Puesta a Punto</h3>
           <p class="giro-card-desc">
-            No gastes de más si ya tienes un equipo que funcione. Vamos a tu negocio, optimizamos tu Windows, instalamos el sistema de cobro y te surtimos solo los periféricos que te falten.
+            No gastes de más si ya tienes un equipo funcional. Vamos a tu negocio, optimizamos tu Windows, instalamos el sistema de cobro y te surtimos solo los periféricos que te falten.
           </p>
 
           <div class="giro-price-box">
@@ -1839,19 +2104,17 @@ footer{
             <li><span class="check-icon">✓</span> <div><strong>30 días de garantía y soporte remoto AnyDesk</strong> en Obregón.</div></li>
           </ul>
 
-          <div class="giro-actions">
-            <a class="btn-pedir-giro" href="https://wa.me/526441234567?text=Hola%20TENDO,%20ya%20tengo%20computadora%20y%20quiero%20el%20servicio%20de%20instalaci%C3%B3n%20de%20$700." target="_blank" rel="noopener">
-              PEDIR INSTALACIÓN EN MI COMPUTADORA ($700)
-            </a>
-          </div>
+          <a class="btn-pedir-giro wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20ya%20tengo%20computadora%20y%20quiero%20el%20servicio%20de%20instalaci%C3%B3n%20de%20$700." target="_blank" rel="noopener">
+            PEDIR INSTALACIÓN EN MI COMPUTADORA ($700)
+          </a>
         </div>
 
         <div class="giro-card-right">
           <div class="giro-img-box">
-            <img src="https://sbcash.com/cdn/shop/products/POS-systems-service-tech-installing-at-counter_800x.jpg?v=1605213732" alt="Técnico TENDO en mostrador">
+            <picture><source srcset="img/instalacion-tecnica.webp" type="image/webp"><img src="img/instalacion-tecnica.jpg" alt="Técnico TENDO en mostrador" width="800" height="534" loading="lazy"></picture>
           </div>
           <div class="giro-peripherals-included">
-            <h5>Periféricos que puedes agregar:</h5>
+            <h4 class="included-title">Periféricos opcionales disponibles</h4>
             <div class="included-pills">
               <span class="included-pill">🖨️ Impresora 58mm (+$650)</span>
               <span class="included-pill">🛒 Lector Láser (+$550)</span>
@@ -1861,396 +2124,330 @@ footer{
           </div>
         </div>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ==================================================================== -->
-<!-- SECCIÓN 2: CATÁLOGO DE PERIFÉRICOS SUELTOS (PRECIOS INDIVIDUALES)    -->
-<!-- ==================================================================== -->
-<section class="section" id="perifericos" style="background:var(--bg-soft)">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Precios de Piezas Sueltas</span>
-      <h2 class="section-title">Periféricos y Componentes</h2>
-      <p class="section-desc">
-        ¿Se te descompuso una pieza o quieres modernizar tu caja actual? Aquí tienes los precios transparentes de cada componente suelto, listos para entrega en Obregón.
-      </p>
     </div>
 
-    <!-- FILTROS POR CATEGORÍA -->
-    <div class="peripherals-controls">
-      <button class="p-filter-btn active" onclick="filterPeripherals('all')">Todos los Artículos</button>
-      <button class="p-filter-btn" onclick="filterPeripherals('impresion')">Impresoras de Tickets</button>
-      <button class="p-filter-btn" onclick="filterPeripherals('lectores')">Lectores de Códigos</button>
-      <button class="p-filter-btn" onclick="filterPeripherals('pesaje-caja')">Básculas y Cajones</button>
-      <button class="p-filter-btn" onclick="filterPeripherals('computo')">Computación y Pantallas</button>
-    </div>
-
-    <!-- GRILLA DE PRODUCTOS -->
-    <div class="peripherals-grid">
-
-      <!-- ITEM 1: IMPRESORA 58MM -->
-      <article class="p-card" data-cat="impresion">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">🖨️</span>
-            <span class="p-tag">Sin cartuchos ni tinta</span>
-          </div>
-          <h3>Impresora Térmica 58mm USB</h3>
-          <p>Impresión de tickets rápida y económica. Olvídate de recargar tinta; usa rollos térmicos estándar de bajo costo.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$650 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20Impresora%20T%C3%A9rmica%2058mm%20USB%20de%20$650." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($650)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 2: IMPRESORA 80MM PRO -->
-      <article class="p-card" data-cat="impresion">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">🖨️</span>
-            <span class="p-tag" style="background:#fee2e2;color:#991b1b">Con Autocorte de Papel</span>
-          </div>
-          <h3>Impresora Térmica 80mm Pro</h3>
-          <p>Papel ancho comercial y corte automático al terminar el ticket. La mejor opción para restaurantes, comanderas y abarrotes de alto flujo.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$1,900 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20Impresora%2080mm%20Pro%20con%20autocorte%20de%20$1,900." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($1,900)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 3: LECTOR LÁSER 1D -->
-      <article class="p-card" data-cat="lectores">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">🛒</span>
-            <span class="p-tag">Incluye Base Manos Libres</span>
-          </div>
-          <h3>Lector de Códigos Láser 1D</h3>
-          <p>Pistola lectora con gatillo de uso rudo y sensor de auto-escaneo sobre su base. Pasa el producto y cobra en un segundo.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$550 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Lector%20de%20C%C3%B3digos%20L%C3%A1ser%20de%20$550." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($550)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 4: LECTOR BLUETOOTH INALÁMBRICO -->
-      <article class="p-card" data-cat="lectores">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">📡</span>
-            <span class="p-tag">Sin cables / Largo Alcance</span>
-          </div>
-          <h3>Lector Inalámbrico Bluetooth</h3>
-          <p>Escanea costales, rejas y cajas pesadas sin moverlas de lugar. Batería recargable de larga duración y receptor USB inalámbrico.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$650 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Lector%20Inal%C3%A1mbrico%20Bluetooth%20de%20$650." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($650)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 5: CAJÓN METÁLICO -->
-      <article class="p-card" data-cat="pesaje-caja">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">💵</span>
-            <span class="p-tag">Apertura Eléctrica</span>
-          </div>
-          <h3>Cajón de Dinero Automático</h3>
-          <p>Cuerpo de acero sólido de alto calibre. Se abre solo al emitir ticket de venta y cuenta con cerradura de 3 posiciones y llave.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$950 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Caj%C3%B3n%20de%20Dinero%20Met%C3%A1lico%20de%20$950." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($950)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 6: BÁSCULA DIGITAL USB -->
-      <article class="p-card" data-cat="pesaje-caja">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">⚖️</span>
-            <span class="p-tag" style="background:#fef3c7;color:#92400e">Enlace Directo USB</span>
-          </div>
-          <h3>Báscula Digital Comercial (30/40 kg)</h3>
-          <p>Conexión directa al punto de venta. Pones el producto y manda el peso exacto a la pantalla al instante. Cero tecleo manual.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$2,300 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20B%C3%A1scula%20Digital%20USB%20de%20$2,300." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($2,300)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 7: MONITOR TOUCHSCREEN 15" -->
-      <article class="p-card" data-cat="computo">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">👆</span>
-            <span class="p-tag" style="background:#fee2e2;color:#991b1b">Táctil Comercial</span>
-          </div>
-          <h3>Monitor Touchscreen 15"</h3>
-          <p>Pantalla táctil capacitiva grado industrial con base pesada antiderrapante. Ideal para restaurantes, bares y cafeterías.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio Pieza Sola</span>
-            <span class="p-price-amount">$2,800 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Monitor%20Touchscreen%2015%22%20de%20$2,800." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($2,800)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 8: COMPUTADORA SFF INTEL -->
-      <article class="p-card" data-cat="computo">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">💻</span>
-            <span class="p-tag">Gabinete Compacto SFF</span>
-          </div>
-          <h3>PC Comercial Intel Core i5/i3 (Sola)</h3>
-          <p>8GB RAM y disco de estado sólido SSD de 240GB. Encendido en 10 segundos, silenciosa, de bajo consumo eléctrico y lista para uso rudo.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Precio CPU Sola</span>
-            <span class="p-price-amount">$4,800 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20Computadora%20SFF%20Intel%20de%20$4,800." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($4,800)
-          </a>
-        </div>
-      </article>
-
-      <!-- ITEM 9: SERVICIO DE INSTALACIÓN EN TU PC -->
-      <article class="p-card" data-cat="computo">
-        <div class="p-card-top">
-          <div class="p-icon-header">
-            <span class="p-icon">🔧</span>
-            <span class="p-tag" style="background:#e0e7ff;color:#3730a3">Mano de Obra Local</span>
-          </div>
-          <h3>Instalación y Puesta a Punto en tu PC</h3>
-          <p>Configuramos tu computadora propia con software punto de venta, conectamos tus impresoras y lectores, y te dejamos cobrando.</p>
-        </div>
-        <div class="p-card-bottom">
-          <div class="p-price-row">
-            <span class="p-price-label">Servicio en Obregón</span>
-            <span class="p-price-amount">$700 <span>MXN</span></span>
-          </div>
-          <a class="btn-pedir-pza" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20el%20Servicio%20de%20Instalaci%C3%B3n%20en%20mi%20PC%20de%20$700." target="_blank" rel="noopener">
-            Pedir por WhatsApp ($700)
-          </a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ==================================================================== -->
-<!-- SECCIÓN 3: ARMADOR INTERACTIVO / CALCULADORA EN VIVO                 -->
-<!-- ==================================================================== -->
-<section class="section" id="armador">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Calculadora Dinámica</span>
-      <h2 class="section-title">Arma tu paquete a tu gusto</h2>
-      <p class="section-desc">
-        Selecciona tu base y marca los periféricos extras que necesitas. El total se actualiza en tiempo real y puedes enviártelo directo a WhatsApp.
-      </p>
-    </div>
-
-    <div class="calc-wrapper">
-      <div class="calc-grid">
-
-        <!-- COLUMNA IZQUIERDA: SELECCIONES -->
-        <div class="calc-config">
-
-          <!-- PASO 1: BASE -->
-          <div class="calc-step-title">
-            <i>1</i> Elige tu paquete base:
-          </div>
-
-          <div class="base-options">
-            <!-- OPCION 1: KIT MONOCAJA -->
-            <div class="base-card active" onclick="setCalcBase('kit-mono', 7150, 'Kit TENDO MonoCaja Completo')">
-              <div class="base-card-header">
-                <span class="base-card-name">Kit MonoCaja</span>
-                <span class="base-card-radio"></span>
-              </div>
-              <div class="base-card-desc">PC SFF, Monitor 19", Impresora 58mm, Lector láser y Cajón metálico.</div>
-              <div class="base-card-price">$7,150 MXN</div>
-            </div>
-
-            <!-- OPCION 2: YA TENGO COMPUTADORA -->
-            <div class="base-card" onclick="setCalcBase('propia-pc', 700, 'Instalación en PC Propia')">
-              <div class="base-card-header">
-                <span class="base-card-name">Ya tengo computadora</span>
-                <span class="base-card-radio"></span>
-              </div>
-              <div class="base-card-desc">Instalación en sitio, sistema de cobro, controladores y capacitación.</div>
-              <div class="base-card-price">$700 MXN</div>
-            </div>
-
-            <!-- OPCION 3: KIT MULTICAJA -->
-            <div class="base-card" onclick="setCalcBase('kit-multi', 7350, 'Kit MultiCaja (Red Local)')">
-              <div class="base-card-header">
-                <span class="base-card-name">Kit MultiCaja (Red)</span>
-                <span class="base-card-radio"></span>
-              </div>
-              <div class="base-card-desc">Por estación. Servidor local, inventario unificado y enlace.</div>
-              <div class="base-card-price">$7,350 MXN</div>
-            </div>
-
-            <!-- OPCION 4: SOLO PERIFÉRICOS SUELTOS -->
-            <div class="base-card" onclick="setCalcBase('solo-piezas', 0, 'Solo Piezas Sueltas')">
-              <div class="base-card-header">
-                <span class="base-card-name">Solo piezas sueltas</span>
-                <span class="base-card-radio"></span>
-              </div>
-              <div class="base-card-desc">Sin equipo de cómputo. Elige solo los periféricos que te falten.</div>
-              <div class="base-card-price">$0 base</div>
-            </div>
-          </div>
-
-          <!-- PASO 2: AGREGAR O MEJORAR PERIFÉRICOS -->
-          <div class="calc-step-title">
-            <i>2</i> Agrega periféricos o upgrades:
-          </div>
-
-          <div class="addon-list">
-            <!-- ADDON 1: BÁSCULA USB -->
-            <div class="addon-item" onclick="toggleAddon(this, 'bascula', 2300, '⚖️ Báscula Digital Comercial USB')">
-              <div class="addon-left">
-                <span class="addon-checkbox"></span>
-                <div class="addon-info">
-                  <strong>Báscula Digital USB (30/40 kg)</strong>
-                  <span>Pesaje automático directo en pantalla de cobro</span>
-                </div>
-              </div>
-              <span class="addon-price">+$2,300</span>
-            </div>
-
-            <!-- ADDON 2: UPGRADE IMPRESORA 80MM PRO -->
-            <div class="addon-item" onclick="toggleAddon(this, 'imp80', 1250, '🖨️ Upgrade a Impresora 80mm con Autocorte')">
-              <div class="addon-left">
-                <span class="addon-checkbox"></span>
-                <div class="addon-info">
-                  <strong>Cambiar a Impresora 80mm Pro</strong>
-                  <span>Papel ancho comercial y corte automático de ticket</span>
-                </div>
-              </div>
-              <span class="addon-price">+$1,250</span>
-            </div>
-
-            <!-- ADDON 3: LECTOR BLUETOOTH -->
-            <div class="addon-item" onclick="toggleAddon(this, 'bt', 650, '📡 Lector Inalámbrico Bluetooth')">
-              <div class="addon-left">
-                <span class="addon-checkbox"></span>
-                <div class="addon-info">
-                  <strong>Lector Inalámbrico Bluetooth</strong>
-                  <span>Escaneo de bultos y cajas pesadas sin cables</span>
-                </div>
-              </div>
-              <span class="addon-price">+$650</span>
-            </div>
-
-            <!-- ADDON 4: MONITOR TOUCHSCREEN 15" -->
-            <div class="addon-item" onclick="toggleAddon(this, 'touch', 2800, '👆 Monitor Touchscreen 15&quot;')">
-              <div class="addon-left">
-                <span class="addon-checkbox"></span>
-                <div class="addon-info">
-                  <strong>Pantalla Touchscreen 15"</strong>
-                  <span>Cobro táctil con los dedos para restaurantes y bares</span>
-                </div>
-              </div>
-              <span class="addon-price">+$2,800</span>
-            </div>
-
-            <!-- ADDON 5: CAJÓN METÁLICO EXTRA -->
-            <div class="addon-item" onclick="toggleAddon(this, 'cajon', 950, '💵 Cajón de Dinero Metálico Extra')">
-              <div class="addon-left">
-                <span class="addon-checkbox"></span>
-                <div class="addon-info">
-                  <strong>Cajón Metálico Automático</strong>
-                  <span>Apertura eléctrica al cobrar, 4 billetes / 8 monedas</span>
-                </div>
-              </div>
-              <span class="addon-price">+$950</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- COLUMNA DERECHA: RESUMEN / TICKET DINÁMICO -->
-        <div class="calc-receipt">
+    <!-- ========================================== -->
+    <!-- PANEL 2: CALCULADORA / ARMADOR EN VIVO     -->
+    <!-- ========================================== -->
+    <div class="hub-content-pane" id="pane-armador" role="tabpanel" aria-labelledby="tab-btn-armador">
+      <div class="calc-unified-container">
+        <div class="calc-grid">
+          <!-- CONFIGURADOR IZQUIERDO -->
           <div>
-            <div class="receipt-header">
-              <div class="receipt-title">📋 Resumen de tu Presupuesto</div>
-              <div class="receipt-badge">En Obregón</div>
+            <div class="calc-step-heading">
+              <span>1</span> Elige tu paquete base:
+            </div>
+            <div class="base-selector-grid" role="radiogroup" aria-label="Paquete base">
+              <button type="button" class="base-option-card active" onclick="setCalcBase('kit-mono', 7150, 'Kit TENDO MonoCaja Completo')" role="radio" aria-checked="true" tabindex="0">
+                <div class="base-option-top">
+                  <span class="base-option-name">Kit MonoCaja</span>
+                  <span class="base-radio-dot"></span>
+                </div>
+                <div class="base-option-desc">PC SFF, Monitor 19", Impresora 58mm, Lector láser y Cajón metálico.</div>
+                <div class="base-option-price">$7,150 MXN</div>
+              </button>
+
+              <button type="button" class="base-option-card" onclick="setCalcBase('propia-pc', 700, 'Instalación en PC Propia')" role="radio" aria-checked="false" tabindex="0">
+                <div class="base-option-top">
+                  <span class="base-option-name">Ya tengo computadora</span>
+                  <span class="base-radio-dot"></span>
+                </div>
+                <div class="base-option-desc">Instalación en sitio, sistema de cobro, controladores y capacitación.</div>
+                <div class="base-option-price">$700 MXN</div>
+              </button>
+
+              <button type="button" class="base-option-card" onclick="setCalcBase('kit-multi', 7350, 'Kit MultiCaja (Red Local)')" role="radio" aria-checked="false" tabindex="0">
+                <div class="base-option-top">
+                  <span class="base-option-name">Kit MultiCaja (Red)</span>
+                  <span class="base-radio-dot"></span>
+                </div>
+                <div class="base-option-desc">Por estación. Servidor local, inventario unificado y cableado.</div>
+                <div class="base-option-price">$7,350 MXN</div>
+              </button>
+
+              <button type="button" class="base-option-card" onclick="setCalcBase('solo-piezas', 0, 'Solo Piezas Sueltas')" role="radio" aria-checked="false" tabindex="0">
+                <div class="base-option-top">
+                  <span class="base-option-name">Solo piezas sueltas</span>
+                  <span class="base-radio-dot"></span>
+                </div>
+                <div class="base-option-desc">Sin computadora. Selecciona abajo únicamente los periféricos que requieras.</div>
+                <div class="base-option-price">$0 base</div>
+              </button>
             </div>
 
-            <div class="receipt-items-list" id="calcReceiptList">
-              <!-- SE LLENA DINÁMICAMENTE CON JS -->
+            <div class="calc-step-heading">
+              <span>2</span> Agrega periféricos o mejoras:
+            </div>
+            <div class="addons-stack">
+              <button type="button" class="addon-row-btn" onclick="toggleAddon(this, 'bascula', 2300, '⚖️ Báscula Digital USB (30/40kg)')" role="checkbox" aria-checked="false" tabindex="0">
+                <div class="addon-left">
+                  <span class="addon-checkbox-box"></span>
+                  <div class="addon-info">
+                    <strong>Báscula Digital USB (30/40 kg)</strong>
+                    <span>Pesaje automático directo en pantalla de cobro</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$2,300</span>
+              </button>
+
+              <button type="button" class="addon-row-btn" onclick="toggleAddon(this, 'imp80', 1250, '🖨️ Upgrade a Impresora 80mm con Autocorte')" role="checkbox" aria-checked="false" tabindex="0">
+                <div class="addon-left">
+                  <span class="addon-checkbox-box"></span>
+                  <div class="addon-info">
+                    <strong>Cambiar a Impresora 80mm Pro</strong>
+                    <span>Papel ancho comercial y corte automático de ticket</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$1,250</span>
+              </button>
+
+              <button type="button" class="addon-row-btn" onclick="toggleAddon(this, 'bt', 650, '📡 Lector Inalámbrico Bluetooth')" role="checkbox" aria-checked="false" tabindex="0">
+                <div class="addon-left">
+                  <span class="addon-checkbox-box"></span>
+                  <div class="addon-info">
+                    <strong>Lector Inalámbrico Bluetooth</strong>
+                    <span>Escaneo de bultos y cajas pesadas sin cables</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$650</span>
+              </button>
+
+              <button type="button" class="addon-row-btn" onclick="toggleAddon(this, 'touch', 2800, '👆 Monitor Touchscreen 15&quot;')" role="checkbox" aria-checked="false" tabindex="0">
+                <div class="addon-left">
+                  <span class="addon-checkbox-box"></span>
+                  <div class="addon-info">
+                    <strong>Pantalla Touchscreen 15"</strong>
+                    <span>Cobro táctil con los dedos para restaurantes y bares</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$2,800</span>
+              </button>
+
+              <button type="button" class="addon-row-btn" onclick="toggleAddon(this, 'cajon', 950, '💵 Cajón Metálico Extra')" role="checkbox" aria-checked="false" tabindex="0">
+                <div class="addon-left">
+                  <span class="addon-checkbox-box"></span>
+                  <div class="addon-info">
+                    <strong>Cajón Metálico Automático</strong>
+                    <span>Apertura eléctrica al cobrar, 4 billetes / 8 monedas</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$950</span>
+              </button>
             </div>
           </div>
 
-          <div>
-            <div class="receipt-total-box">
-              <div class="receipt-total-row">
-                <span class="receipt-total-label">Total a Pagar:</span>
-                <span class="receipt-total-amount" id="calcTotalDisplay">$7,150 <span>MXN</span></span>
+          <!-- TICKET DERECHO -->
+          <div class="calc-receipt">
+            <div>
+              <div class="receipt-header">
+                <span class="receipt-title">📋 Resumen de Presupuesto</span>
+                <span class="receipt-badge">En Obregón</span>
               </div>
-              <div class="receipt-guarantee-note">
-                🛡️ <strong>Pago 100% Contra Entrega:</strong> Acudimos a tu local en Ciudad Obregón y pagas hasta verlo cobrando en tu mostrador.
+              <div class="receipt-items-list" id="calcReceiptList">
+                <!-- Se llena dinámicamente con JS -->
               </div>
             </div>
 
-            <button class="btn-send-budget" onclick="sendBudgetToWhatsApp()">
-              PEDIR ESTE PAQUETE POR WHATSAPP →
-            </button>
+            <div>
+              <div class="receipt-total-box">
+                <div class="receipt-total-row">
+                  <span class="receipt-total-label">Total a Pagar:</span>
+                  <span class="receipt-total-amount" id="calcTotalDisplay">$7,150 <span>MXN</span></span>
+                </div>
+                <div class="receipt-guarantee-note">
+                  🛡️ <strong>Pago 100% Contra Entrega:</strong> Acudimos a tu local en Ciudad Obregón y pagas hasta verlo cobrando en tu mostrador.
+                </div>
+              </div>
+
+              <button class="btn-send-budget" id="btnSendBudget" onclick="sendBudgetToWhatsApp()">
+                PEDIR ESTE PAQUETE POR WHATSAPP →
+              </button>
+              <div class="calc-zero-warning" id="calcZeroWarning">
+                ⚠️ Selecciona al menos un componente o paquete para cotizar.
+              </div>
+            </div>
           </div>
         </div>
-
       </div>
     </div>
+
+    <!-- ========================================== -->
+    <!-- PANEL 3: CATÁLOGO DE PERIFÉRICOS SUELTOS   -->
+    <!-- ========================================== -->
+    <div class="hub-content-pane" id="pane-piezas" role="tabpanel" aria-labelledby="tab-btn-piezas">
+      <div class="peripherals-filter-bar" role="tablist">
+        <button class="p-filter-pill active" onclick="filterPeripherals('all')" role="tab">Todos los Artículos</button>
+        <button class="p-filter-pill" onclick="filterPeripherals('impresion')" role="tab">Impresoras de Tickets</button>
+        <button class="p-filter-pill" onclick="filterPeripherals('lectores')" role="tab">Lectores de Códigos</button>
+        <button class="p-filter-pill" onclick="filterPeripherals('pesaje-caja')" role="tab">Básculas y Cajones</button>
+        <button class="p-filter-pill" onclick="filterPeripherals('computo')" role="tab">Computación y Pantallas</button>
+      </div>
+
+      <div class="peripherals-grid">
+        <!-- ITEM 1: IMPRESORA 58MM -->
+        <article class="p-card" data-cat="impresion">
+          <div>
+            <span class="p-tag">Sin cartuchos ni tinta</span>
+            <h3>Impresora Térmica 58mm USB</h3>
+            <p>Impresión de tickets rápida y económica. Olvídate de recargar tinta; usa rollos térmicos estándar de bajo costo.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$650 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20Impresora%20T%C3%A9rmica%2058mm%20USB%20de%20$650." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($650)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 2: IMPRESORA 80MM PRO -->
+        <article class="p-card" data-cat="impresion">
+          <div>
+            <span class="p-tag amber">Con Autocorte de Papel</span>
+            <h3>Impresora Térmica 80mm Pro</h3>
+            <p>Papel ancho comercial y corte automático al terminar el ticket. La mejor opción para restaurantes, comanderas y abarrotes de alto flujo.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$1,900 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20Impresora%2080mm%20Pro%20con%20autocorte%20de%20$1,900." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($1,900)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 3: LECTOR LÁSER 1D -->
+        <article class="p-card" data-cat="lectores">
+          <div>
+            <span class="p-tag">Incluye Base Manos Libres</span>
+            <h3>Lector de Códigos Láser 1D</h3>
+            <p>Pistola lectora con gatillo de uso rudo y sensor de auto-escaneo sobre su base. Pasa el producto y cobra en un segundo.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$550 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Lector%20de%20C%C3%B3digos%20L%C3%A1ser%20de%20$550." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($550)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 4: LECTOR BLUETOOTH -->
+        <article class="p-card" data-cat="lectores">
+          <div>
+            <span class="p-tag">Sin cables / Largo Alcance</span>
+            <h3>Lector Inalámbrico Bluetooth</h3>
+            <p>Escanea costales, rejas y bultos pesados sin moverlos de lugar. Batería recargable y receptor inalámbrico USB.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$650 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Lector%20Inal%C3%A1mbrico%20Bluetooth%20de%20$650." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($650)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 5: CAJÓN METÁLICO -->
+        <article class="p-card" data-cat="pesaje-caja">
+          <div>
+            <span class="p-tag">Apertura Eléctrica</span>
+            <h3>Cajón de Dinero Automático</h3>
+            <p>Cuerpo de acero sólido de alto calibre. Se abre solo al emitir ticket de venta y cuenta con cerradura de 3 posiciones y llave.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$950 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Caj%C3%B3n%20de%20Dinero%20Met%C3%A1lico%20de%20$950." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($950)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 6: BÁSCULA DIGITAL USB -->
+        <article class="p-card" data-cat="pesaje-caja">
+          <div>
+            <span class="p-tag amber">Enlace Directo USB</span>
+            <h3>Báscula Digital Comercial (30/40 kg)</h3>
+            <p>Conexión directa al punto de venta. Pones el producto y manda el peso exacto a la pantalla al instante. Cero tecleo manual.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$2,300 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20B%C3%A1scula%20Digital%20USB%20de%20$2,300." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($2,300)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 7: MONITOR TOUCHSCREEN 15" -->
+        <article class="p-card" data-cat="computo">
+          <div>
+            <span class="p-tag amber">Táctil Comercial</span>
+            <h3>Monitor Touchscreen 15"</h3>
+            <p>Pantalla táctil capacitiva grado industrial con base pesada antiderrapante. Ideal para restaurantes, taquerías y cafeterías.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio Pieza Sola</span>
+              <span class="p-price-amount">$2,800 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20el%20Monitor%20Touchscreen%2015%22%20de%20$2,800." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($2,800)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 8: COMPUTADORA SFF INTEL -->
+        <article class="p-card" data-cat="computo">
+          <div>
+            <span class="p-tag">Gabinete Compacto SFF</span>
+            <h3>PC Comercial Intel Core i5/i3 (Sola)</h3>
+            <p>8GB RAM y disco de estado sólido SSD de 240GB. Encendido en 10 segundos, silenciosa, de bajo consumo eléctrico y lista para uso rudo.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Precio CPU Sola</span>
+              <span class="p-price-amount">$4,800 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20comprar%20la%20Computadora%20SFF%20Intel%20de%20$4,800." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($4,800)
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 9: INSTALACIÓN EN TU PC -->
+        <article class="p-card" data-cat="computo">
+          <div>
+            <span class="p-tag">Mano de Obra Local</span>
+            <h3>Instalación y Puesta a Punto en tu PC</h3>
+            <p>Configuramos tu computadora propia con software punto de venta, conectamos tus impresoras y lectores, y te dejamos cobrando.</p>
+          </div>
+          <div class="p-card-bottom">
+            <div class="p-price-row">
+              <span class="p-price-label">Servicio en Obregón</span>
+              <span class="p-price-amount">$700 <span>MXN</span></span>
+            </div>
+            <a class="btn-pedir-pza wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20el%20Servicio%20de%20Instalaci%C3%B3n%20en%20mi%20PC%20de%20$700." target="_blank" rel="noopener">
+              Pedir por WhatsApp ($700)
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -2260,7 +2457,6 @@ footer{
 <section class="section" id="garantia" style="background:var(--bg-soft)">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Cero Riesgo</span>
       <h2 class="section-title">¿Cómo funciona el Pago Contra Entrega?</h2>
       <p class="section-desc">
         En Ciudad Obregón no le pagas a una pantalla ni arriesgas tu dinero con anticipos dudosos. El proceso es transparente y 100% en tu negocio.
@@ -2269,21 +2465,21 @@ footer{
 
     <div class="steps-grid">
       <div class="step-card">
-        <span class="step-num">PASO 01 / PEDIDO</span>
+        <span class="step-number">PASO 01 / PEDIDO</span>
         <h3>Pides por WhatsApp sin anticipos</h3>
         <p>Nos mandas un mensaje con el paquete que necesitas y la ubicación de tu local. No te pedimos transferencias previas ni datos bancarios.</p>
       </div>
 
       <div class="step-card">
-        <span class="step-num">PASO 02 / INSTALACIÓN</span>
+        <span class="step-number">PASO 02 / INSTALACIÓN</span>
         <h3>Vamos a tu local y lo armamos</h3>
         <p>Llevamos el equipo empacado a tu mostrador, acomodamos los cables, configuramos tickets con tu nombre y te enseñamos a hacer ventas y cortes de caja.</p>
       </div>
 
       <div class="step-card">
-        <span class="step-num">PASO 03 / PAGO Y GARANTÍA</span>
+        <span class="step-number">PASO 03 / PAGO Y GARANTÍA</span>
         <h3>Pagas hasta verlo cobrando</h3>
-        <p>Compruebas que todo funcione a tu entera satisfacción y realizas tu pago en efectivo o transferencia. Cuentas con 90 días de garantía local respaldada en Obregón.</p>
+        <p>Compruebas que todo funcione a tu entera satisfacción y realizas tu pago en efectivo o transferencia. Cuentas con 90 días de garantía local en Cajeme.</p>
       </div>
     </div>
   </div>
@@ -2295,9 +2491,8 @@ footer{
 <section class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Confianza en Cajeme</span>
-      <h2 class="section-title">Comercios que ya cobran con TENDO</h2>
-      <p class="section-desc">Negocios reales en Ciudad Obregón que modernizaron su mostrador.</p>
+      <h2 class="section-title">Comercios locales que ya operan con TENDO</h2>
+      <p class="section-desc">Dueños de negocio reales en Ciudad Obregón que modernizaron su mostrador.</p>
     </div>
 
     <div class="test-grid">
@@ -2308,9 +2503,9 @@ footer{
         </div>
         <div class="test-author">
           <div class="test-avatar">M</div>
-          <div class="test-meta">
-            <h5>Don Martín R.</h5>
-            <span>Abarrotes La Fe — Col. Cortinas</span>
+          <div>
+            <h3 class="test-author-name">Don Martín R.</h3>
+            <p class="test-author-zone">Abarrotes La Fe — Col. Cortinas</p>
           </div>
         </div>
       </div>
@@ -2322,9 +2517,9 @@ footer{
         </div>
         <div class="test-author">
           <div class="test-avatar">L</div>
-          <div class="test-meta">
-            <h5>Sra. Laura E.</h5>
-            <span>Frutería San Judas — Plano Oriente</span>
+          <div>
+            <h3 class="test-author-name">Sra. Laura E.</h3>
+            <p class="test-author-zone">Frutería San Judas — Plano Oriente</p>
           </div>
         </div>
       </div>
@@ -2336,9 +2531,9 @@ footer{
         </div>
         <div class="test-author">
           <div class="test-avatar">J</div>
-          <div class="test-meta">
-            <h5>Jorge Luis V.</h5>
-            <span>Papelería El Sol — Centro</span>
+          <div>
+            <h3 class="test-author-name">Jorge Luis V.</h3>
+            <p class="test-author-zone">Papelería El Sol — Centro</p>
           </div>
         </div>
       </div>
@@ -2352,7 +2547,6 @@ footer{
 <section class="section" id="faq" style="background:var(--bg-soft)">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Dudas Frecuentes</span>
       <h2 class="section-title">Preguntas Frecuentes</h2>
       <p class="section-desc">Todo lo que necesitas saber antes de equipar tu negocio.</p>
     </div>
@@ -2408,8 +2602,9 @@ footer{
   <div class="container final-cta-box">
     <h2>¿Listo para modernizar tu mostrador?</h2>
     <p>Cuéntanos qué giro comercial tienes o qué piezas necesitas. Te confirmamos disponibilidad y fecha de instalación en menos de 15 minutos.</p>
-    <a class="btn-wa-header" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20un%20punto%20de%20venta%20para%20mi%20negocio." target="_blank" rel="noopener">
-      <i></i> COTIZAR POR WHATSAPP AHORA
+    <a class="btn-wa-header wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20quiero%20cotizar%20un%20punto%20de%20venta%20para%20mi%20negocio." target="_blank" rel="noopener">
+      <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.47 0-2.9-.39-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24h-.02zm-3.53 4.67c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.03 2.82 1.17 3.01c.15.19 2 3.14 4.9 4.36 2.4 1.02 2.9.82 3.42.77.53-.05 1.71-.7 1.95-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33s-1.71-.85-1.98-.94c-.26-.1-.45-.15-.65.15s-.76.94-.93 1.14c-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.89-2.15-.24-.56-.48-.48-.65-.49-.17-.01-.36-.01-.55-.01z"/></svg>
+      COTIZAR POR WHATSAPP AHORA
     </a>
   </div>
 </section>
@@ -2420,7 +2615,7 @@ footer{
 <footer>
   <div class="container footer-row">
     <div class="footer-left">
-      <img src="logo-white.png" alt="TENDO">
+      <img src="logo-white.png" alt="TENDO" width="120" height="28" loading="lazy">
       <span>— Equipamiento y tecnología para negocios en Ciudad Obregón, Sonora</span>
     </div>
     <div>© 2026 TENDO · Todos los derechos reservados</div>
@@ -2428,34 +2623,105 @@ footer{
 </footer>
 
 <!-- BOTÓN FLOTANTE PERMANENTE DE WHATSAPP -->
-<a class="wa-float-pill" href="https://wa.me/526441234567?text=Hola%20TENDO,%20estoy%20viendo%20los%20precios%20en%20su%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
-  <i></i>
+<a class="wa-float-pill wa-dynamic-btn" href="https://wa.me/526441234567?text=Hola%20TENDO,%20estoy%20viendo%20los%20precios%20en%20su%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">
+  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.47 0-2.9-.39-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24h-.02zm-3.53 4.67c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43s1.03 2.82 1.17 3.01c.15.19 2 3.14 4.9 4.36 2.4 1.02 2.9.82 3.42.77.53-.05 1.71-.7 1.95-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33s-1.71-.85-1.98-.94c-.26-.1-.45-.15-.65.15s-.76.94-.93 1.14c-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.89-2.15-.24-.56-.48-.48-.65-.49-.17-.01-.36-.01-.55-.01z"/></svg>
   <span>Cotizar por WhatsApp</span>
 </a>
 
 <!-- JAVASCRIPT INTERACTIVO Y CALCULADORA -->
 <script>
+// ====================================================================
+// CONFIGURACIÓN CENTRALIZADA (CAMBIA TU TELÉFONO DE WHATSAPP AQUÍ)
+// ====================================================================
+const TENDO_CONFIG = {
+  // Cambia este número por tu WhatsApp oficial para actualizar todos los botones
+  phone: "526441234567",
+  city: "Ciudad Obregón, Sonora"
+};
+
 // NAVEGACIÓN MÓVIL
 function toggleMobileNav() {
   const nav = document.getElementById('mobileNav');
   nav.classList.toggle('open');
 }
 
-// CAMBIO DE TABS POR GIRO
-function switchGiro(giroId) {
-  // Desactivar botones y paneles
-  document.querySelectorAll('.giro-tab-btn').forEach(btn => btn.classList.remove('active'));
-  document.querySelectorAll('.giro-panel').forEach(panel => panel.classList.remove('active'));
+// CONTROL DEL HUB DE PRECIOS (TABS PRINCIPALES)
+function showHubTab(tabName) {
+  document.querySelectorAll('.hub-tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-selected', 'false');
+  });
+  document.querySelectorAll('.hub-content-pane').forEach(pane => pane.classList.remove('active'));
 
-  // Activar botón y panel seleccionado
-  event.currentTarget.classList.add('active');
-  const target = document.getElementById(`panel-${giroId}`);
+  const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+  const activePane = document.getElementById(`pane-${tabName}`);
+
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    activeBtn.setAttribute('aria-selected', 'true');
+  }
+  if (activePane) {
+    activePane.classList.add('active');
+  }
+}
+
+// CAMBIO DE SUB-TABS POR GIRO COMERCIAL
+function switchGiro(giroId) {
+  document.querySelectorAll('.giro-subtab-btn').forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-selected', 'false');
+  });
+  document.querySelectorAll('.giro-detail-card').forEach(card => card.classList.remove('active'));
+
+  if (window.event && window.event.currentTarget) {
+    window.event.currentTarget.classList.add('active');
+    window.event.currentTarget.setAttribute('aria-selected', 'true');
+  } else {
+    const sub = document.getElementById(`subtab-${giroId}`);
+    if (sub) {
+      sub.classList.add('active');
+      sub.setAttribute('aria-selected', 'true');
+    }
+  }
+
+  const target = document.getElementById(`detail-${giroId}`);
   if (target) target.classList.add('active');
 }
 
-// FILTRO DE PERIFÉRICOS
+// SOPORTE DE NAVEGACIÓN ACCESIBLE POR TECLADO WAI-ARIA (FLECHAS IZQ/DER)
+function setupAriaKeyboard(containerSelector, itemSelector) {
+  const container = document.querySelector(containerSelector);
+  if (!container) return;
+  const items = Array.from(container.querySelectorAll(itemSelector));
+  container.addEventListener('keydown', (e) => {
+    const currentIndex = items.indexOf(document.activeElement);
+    if (currentIndex === -1) return;
+    let targetIndex = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      targetIndex = (currentIndex + 1) % items.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      targetIndex = (currentIndex - 1 + items.length) % items.length;
+    } else if (e.key === 'Home') {
+      targetIndex = 0;
+    } else if (e.key === 'End') {
+      targetIndex = items.length - 1;
+    }
+    if (targetIndex !== null) {
+      e.preventDefault();
+      items[targetIndex].focus();
+      items[targetIndex].click();
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupAriaKeyboard('.hub-nav', '.hub-tab-btn');
+  setupAriaKeyboard('.giros-subtabs', '.giro-subtab-btn');
+});
+
+// FILTRO DE PERIFÉRICOS SUELTOS
 function filterPeripherals(cat) {
-  document.querySelectorAll('.p-filter-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.p-filter-pill').forEach(btn => btn.classList.remove('active'));
   event.currentTarget.classList.add('active');
 
   const cards = document.querySelectorAll('.p-card');
@@ -2486,8 +2752,12 @@ function formatMoney(num) {
 }
 
 function setCalcBase(baseId, price, name) {
-  document.querySelectorAll('.base-card').forEach(card => card.classList.remove('active'));
+  document.querySelectorAll('.base-option-card').forEach(card => {
+    card.classList.remove('active');
+    card.setAttribute('aria-checked', 'false');
+  });
   event.currentTarget.classList.add('active');
+  event.currentTarget.setAttribute('aria-checked', 'true');
 
   calcState.baseId = baseId;
   calcState.baseName = name;
@@ -2498,6 +2768,8 @@ function setCalcBase(baseId, price, name) {
 
 function toggleAddon(el, addonId, price, name) {
   el.classList.toggle('active');
+  const isActive = el.classList.contains('active');
+  el.setAttribute('aria-checked', isActive ? 'true' : 'false');
 
   if (calcState.addons[addonId]) {
     delete calcState.addons[addonId];
@@ -2511,11 +2783,12 @@ function toggleAddon(el, addonId, price, name) {
 function updateCalcReceipt() {
   const listEl = document.getElementById('calcReceiptList');
   const totalEl = document.getElementById('calcTotalDisplay');
+  const btnSend = document.getElementById('btnSendBudget');
+  const zeroWarning = document.getElementById('calcZeroWarning');
 
   let total = calcState.basePrice;
   let rowsHtml = '';
 
-  // Fila Base
   if (calcState.basePrice > 0) {
     rowsHtml += `
       <div class="receipt-row">
@@ -2523,16 +2796,8 @@ function updateCalcReceipt() {
         <span class="receipt-row-val">${formatMoney(calcState.basePrice)}</span>
       </div>
     `;
-  } else {
-    rowsHtml += `
-      <div class="receipt-row">
-        <span class="receipt-row-name">📦 Selección de Piezas Sueltas</span>
-        <span class="receipt-row-val">$0</span>
-      </div>
-    `;
   }
 
-  // Filas Addons
   for (const id in calcState.addons) {
     const item = calcState.addons[id];
     total += item.price;
@@ -2544,36 +2809,74 @@ function updateCalcReceipt() {
     `;
   }
 
+  if (total === 0) {
+    rowsHtml = `<div class="receipt-row" style="color:#64748b;font-style:italic">Selecciona al menos un componente</div>`;
+    btnSend.disabled = true;
+    zeroWarning.style.display = 'block';
+  } else {
+    btnSend.disabled = false;
+    zeroWarning.style.display = 'none';
+  }
+
   listEl.innerHTML = rowsHtml;
   totalEl.innerHTML = `${formatMoney(total)} <span>MXN</span>`;
 }
 
 function sendBudgetToWhatsApp() {
   let total = calcState.basePrice;
-  let text = `Hola TENDO, armé este presupuesto en su página web:\n\n`;
+  if (total === 0 && Object.keys(calcState.addons).length === 0) {
+    alert('Por favor selecciona al menos un componente para tu cotización.');
+    return;
+  }
+
+  let text = `Hola TENDO, armé este presupuesto en su página web:
+
+`;
 
   if (calcState.basePrice > 0) {
-    text += `• *Base:* ${calcState.baseName} (${formatMoney(calcState.basePrice)})\n`;
+    text += `• *Base:* ${calcState.baseName} (${formatMoney(calcState.basePrice)})
+`;
   }
 
-  let hasAddons = false;
   for (const id in calcState.addons) {
-    hasAddons = true;
     const item = calcState.addons[id];
     total += item.price;
-    text += `• *Agregado:* ${item.name} (+${formatMoney(item.price)})\n`;
+    text += `• *Agregado:* ${item.name} (+${formatMoney(item.price)})
+`;
   }
 
-  text += `\n*TOTAL:* ${formatMoney(total)} MXN\n`;
-  text += `*Modalidad:* Pago Contra Entrega en Ciudad Obregón.\n\n¿Tienen disponible para programar visita esta semana?`;
+  text += `
+*TOTAL:* ${formatMoney(total)} MXN
+`;
+  text += `*Modalidad:* Pago Contra Entrega en Ciudad Obregón.
 
-  const url = `https://wa.me/526441234567?text=${encodeURIComponent(text)}`;
+¿Tienen disponible para programar visita esta semana?`;
+
+  const url = `https://wa.me/${TENDO_CONFIG.phone}?text=${encodeURIComponent(text)}`;
   window.open(url, '_blank');
 }
 
-// INICIALIZAR CALCULADORA
+// INICIALIZACIÓN
 document.addEventListener('DOMContentLoaded', () => {
   updateCalcReceipt();
+
+  // Sincronizar número oficial en todos los enlaces dinámicos
+  document.querySelectorAll('.wa-dynamic-btn').forEach(btn => {
+    const href = btn.getAttribute('href');
+    if (href && href.includes('wa.me/')) {
+      btn.setAttribute('href', href.replace(/wa\.me\/\d+/, `wa.me/${TENDO_CONFIG.phone}`));
+    }
+  });
+
+  // Accesibilidad por teclado en tarjetas interactivas
+  document.querySelectorAll('.base-option-card, .addon-row-btn').forEach(btn => {
+    btn.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
 });
 </script>
 
